@@ -1,0 +1,4718 @@
+<meta name="theme-color" content="#0d6efd" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CNCTEX" />
+  <title>CNCTEX — Arquivos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <style>
+    :root {
+      --bs-blue: #0d6efd;
+      --bs-blue-hover: #0b5ed7;
+      --bs-blue-soft: #cfe2ff;
+      --bs-secondary: #6c757d;
+      --bs-secondary-hover: #5c636a;
+      --bs-success: #198754;
+      --bs-success-hover: #157347;
+      --bs-danger: #dc3545;
+      --bs-danger-hover: #bb2d3b;
+      --bs-warning: #ffc107;
+
+      --bg-page: #f8f9fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e9ecef;
+      --text-main: #212529;
+      --text-muted: #6c757d;
+      --border: #ced4da;
+      --border-light: #dee2e6;
+      --primary: #0d6efd;
+      --primary-hover: #0b5ed7;
+      --primary-soft: #cfe2ff;
+      --navy: #212529;
+      --navy-soft: #343a40;
+      --table-head-bg: #212529;
+      --table-head-text: #ffffff;
+      --table-row-bg: #ffffff;
+      --table-row-alt: #f8f9fa;
+      --table-row-hover: #e9ecef;
+      --table-border: #dee2e6;
+      --success-bg: #d1e7dd;
+      --success-text: #0f5132;
+      --success-border: #badbcc;
+      --warn-bg: #fff3cd;
+      --warn-text: #664d03;
+      --warn-border: #ffecb5;
+      --danger-bg: #f8d7da;
+      --danger-text: #842029;
+      --danger-border: #f5c2c7;
+      --virtual-bg: #cff4fc;
+      --virtual-text: #055160;
+      --virtual-border: #9eeaf9;
+      --fisico-bg: #e2e3e5;
+      --fisico-text: #41464b;
+      --fisico-border: #d3d6d8;
+      --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+      --radius: 0.375rem;
+    }
+
+    html.dark {
+      --bg-page: #121518;
+      --bg-surface: #1a1d20;
+      --bg-subtle: #2b3035;
+      --text-main: #f8f9fa;
+      --text-muted: #adb5bd;
+      --border: #495057;
+      --border-light: #343a40;
+      --primary: #0d6efd;
+      --primary-hover: #3b82f6;
+      --primary-soft: #052c65;
+      --navy: #16191d;
+      --navy-soft: #212529;
+      --table-head-bg: #2b3035;
+      --table-head-text: #f8f9fa;
+      --table-row-bg: #1a1d20;
+      --table-row-alt: #212529;
+      --table-row-hover: #2b3035;
+      --table-border: #373b3e;
+      --success-bg: #051b11;
+      --success-text: #75b798;
+      --success-border: #0f5132;
+      --warn-bg: #332701;
+      --warn-text: #ffda6a;
+      --warn-border: #997404;
+      --danger-bg: #2c0b0e;
+      --danger-text: #ea868f;
+      --danger-border: #842029;
+      --virtual-bg: #032830;
+      --virtual-text: #6edff6;
+      --virtual-border: #087990;
+      --fisico-bg: #2b3035;
+      --fisico-text: #dee2e6;
+      --fisico-border: #495057;
+      --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 0.375rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      padding: 0.375rem 0.75rem;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-primary:focus-visible {
+      box-shadow: 0 0 0 0.25rem rgba(49, 132, 253, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bs-secondary);
+      border-color: var(--bs-secondary);
+      color: #ffffff;
+      padding: 0.375rem 0.75rem;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bs-secondary-hover);
+      border-color: #565e64;
+    }
+
+    .btn-secondary:focus-visible {
+      box-shadow: 0 0 0 0.25rem rgba(130, 138, 145, 0.5);
+    }
+
+    .btn-success {
+      background: var(--bs-success);
+      border-color: var(--bs-success);
+      color: #ffffff;
+      padding: 0.375rem 0.75rem;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--bs-success-hover);
+      border-color: #146c43;
+    }
+
+    .btn-success:focus-visible {
+      box-shadow: 0 0 0 0.25rem rgba(60, 153, 110, 0.5);
+    }
+
+    .btn-danger {
+      background: var(--bs-danger);
+      border-color: var(--bs-danger);
+      color: #ffffff;
+      padding: 0.375rem 0.75rem;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--bs-danger-hover);
+      border-color: #b02a37;
+    }
+
+    .btn-danger:focus-visible {
+      box-shadow: 0 0 0 0.25rem rgba(225, 83, 97, 0.5);
+    }
+
+    .btn-sm {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      border-radius: 0.25rem;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      width: 100%;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s ease-in-out;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #86b7fe;
+      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    input:disabled, select:disabled, textarea:disabled {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-light);
+      opacity: 1;
+      cursor: default;
+    }
+
+    input[type="file"] {
+      padding: 0.375rem 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 0;
+      border-right: 1px solid var(--border);
+      border-radius: 0;
+      padding: 0.375rem 0.75rem;
+      margin: -0.375rem 0.75rem -0.375rem -0.5rem;
+      cursor: pointer;
+      transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background: var(--border-light);
+    }
+
+    html.dark input[type="file"] {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    html.dark input[type="file"]::file-selector-button {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-right-color: var(--border);
+    }
+
+    html.dark input[type="file"]::file-selector-button:hover {
+      background: #343a40;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35em 0.65em;
+      border-radius: 0.375rem;
+      font-size: 0.75em;
+      font-weight: 700;
+      line-height: 1;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-fisico {
+      background: var(--fisico-bg);
+      color: var(--fisico-text);
+      border-color: var(--fisico-border);
+    }
+
+    .badge-virtual {
+      background: var(--virtual-bg);
+      color: var(--virtual-text);
+      border-color: var(--virtual-border);
+    }
+
+    .badge-blue {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 1090;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 0.75rem 1rem;
+      border-radius: 0.375rem;
+      box-shadow: var(--shadow-md);
+      font-size: 0.875rem;
+      border: 1px solid var(--border-light);
+      border-left: 0.25rem solid var(--primary);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast.success { border-left-color: var(--bs-success); }
+    .toast.warn { border-left-color: var(--bs-warning); }
+    .toast.danger { border-left-color: var(--bs-danger); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #login-view {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--bg-subtle);
+      position: relative;
+    }
+
+    .login-card {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 0.5rem;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .login-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .login-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .demo-box {
+      margin-top: 1rem;
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .demo-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    #app-view {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--navy);
+      color: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border-light);
+      transition: transform 0.2s ease;
+    }
+
+    .sidebar-header {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .sidebar-brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 0.75rem;
+      color: #adb5bd;
+    }
+
+    .nav-list {
+      padding: 0.75rem 0.625rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+    }
+
+    .nav-item {
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      color: #dee2e6;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.375rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-item.active .nav-symbol {
+      color: #ffffff !important;
+    }
+
+    .nav-symbol {
+      font-size: 1.15rem;
+      line-height: 1;
+      width: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .nav-symbol-notif {
+      color: inherit;
+    }
+
+    html.dark .nav-symbol-notif {
+      color: inherit;
+    }
+
+    .nav-item.active .nav-symbol-notif {
+      color: #ffffff !important;
+    }
+
+    .theme-symbol {
+      font-size: 1.15rem;
+      line-height: 1;
+      color: currentColor;
+      font-weight: 700;
+    }
+
+    html.dark .theme-symbol {
+      color: currentColor;
+    }
+
+    .nav-counter {
+      margin-left: auto;
+      background: var(--bs-danger);
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.375rem;
+      font-weight: 700;
+    }
+
+    .sidebar-footer {
+      padding: 0.875rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+      color: #adb5bd;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 0.375rem 0.625rem;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.375rem;
+      font-size: 0.82rem;
+    }
+
+    .content-container {
+      padding: 1.25rem;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.875rem;
+      margin-bottom: 1.125rem;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .page-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.125rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 0.375rem;
+      box-shadow: var(--shadow-sm);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.875rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.875rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.625rem;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .search-row > div:first-child {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .tags-quick {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.375rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag-pill.active, .tag-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    html.dark .tag-pill {
+      color: var(--text-main);
+    }
+
+    html.dark .tag-pill.active, html.dark .tag-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--table-border);
+      border-radius: 0.375rem;
+      background: var(--table-row-bg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      background: var(--table-head-bg);
+      color: var(--table-head-text);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+
+    td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--table-border);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    tbody tr {
+      background: var(--table-row-bg);
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--table-row-alt);
+    }
+
+    tbody tr:hover {
+      background: var(--table-row-hover);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 0.375rem;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.25rem 1.125rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin-top: 0.375rem;
+      font-size: 0.875rem;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.625rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .subtab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.375rem;
+    }
+
+    .subtab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .notif-item {
+      border: 1px solid var(--border-light);
+      border-radius: 0.375rem;
+      padding: 0.875rem 1rem;
+      background: var(--bg-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notif-item.unread {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      border-left: 0.25rem solid var(--primary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1055;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: 0.5rem;
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .modal-footer {
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+      border-bottom-left-radius: 0.5rem;
+      border-bottom-right-radius: 0.5rem;
+    }
+
+    .info-box {
+      background: var(--primary-soft);
+      border: 1px solid #9ec5fe;
+      color: var(--text-main);
+      padding: 0.75rem 1rem;
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 960px) {
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1045;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .demo-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <section id="login-view">
+    <div style="position:fixed; top:18px; right:18px; z-index:30;">
+      <button type="button" class="btn-secondary btn-sm" onclick="toggleDarkMode()">
+        <span class="theme-symbol" id="login-theme-icon">◐</span>
+        <span id="login-theme-label">Modo Escuro</span>
+      </button>
+    </div>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo" id="login-brand-logo" aria-hidden="true"></div>
+        <div>
+          <h1 style="font-size:1.25rem; color:var(--text-main);">CNCTEX — Arquivos</h1>
+          <div id="busca-actions"></div>
+        </div>
+      </div>
+
+      <form id="login-form" style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label for="login-user">Usuário ou E-mail</label>
+          <input id="login-user" type="text" placeholder="Ex.: admin, gerente ou trabalhador" required />
+        </div>
+        <div>
+          <label for="login-pass">Senha</label>
+          <input id="login-pass" type="password" placeholder="Digite sua senha (ex.: 123)" required />
+        </div>
+        <div id="login-error" class="badge badge-danger hidden" style="padding:8px 10px; border-radius:8px; justify-content:flex-start;"></div>
+        <button type="submit" class="btn-primary" style="padding:10px 16px; width:100%;">Entrar no Sistema</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <section id="app-view" class="hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="login-logo" id="sidebar-brand-logo" style="width:44px; height:44px;" aria-hidden="true"></div>
+        <div>
+          <div class="sidebar-brand-title" data-label="app_name">CNCTEX</div>
+          <div class="sidebar-brand-sub" data-label="app_subtitle">Físico &amp; Virtual</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list"></nav>
+
+      <div class="sidebar-footer">
+        <div>Retenção de recusados: <strong>1 ano</strong></div>
+        <div style="margin-top:4px;">Backup em tabela Excel (.csv)</div>
+        <button type="button" id="btn-install-app" class="btn-primary btn-sm hidden" style="width:100%; margin-top:10px;" onclick="promptInstallApp()">Instalar Aplicativo</button>
+        <button type="button" class="btn-secondary btn-sm" style="width:100%; margin-top:8px;" onclick="logout()">Sair</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-secondary mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+          <div>
+            <strong id="topbar-page-title" style="font-size:1rem;">Busca</strong>
+            <span id="topbar-role-badge" class="badge badge-blue" style="margin-left:8px;"></span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="cloud-sync-status" class="badge badge-blue">Sincronizando...</span>
+          <button type="button" class="btn-secondary btn-sm" onclick="toggleDarkMode()">
+            <span class="theme-symbol" id="topbar-theme-icon">◐</span>
+            <span id="topbar-theme-label">Modo Escuro</span>
+          </button>
+          <button type="button" id="btn-top-edit-labels" class="btn-secondary btn-sm hidden" onclick="openLabelsModal()">
+            Editar Rótulos do Site
+          </button>
+          <div class="user-chip">
+            <span id="topbar-user-name" style="font-weight:600;"></span>
+            <span id="topbar-user-role" style="color:var(--text-muted);"></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- PÁGINA: BUSCA (APENAS CONSULTA E SOLICITAÇÃO) -->
+        <div id="page-busca" class="page-section hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title" data-label="nav_busca">Busca</h2>
+              <p class="page-subtitle">Consulte e filtre itens ativos por Local, Código, Nome, Descrição e Tags.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="busca-actions"></div>
+          </div>
+
+          <div class="card filters-bar">
+            <div class="search-row">
+              <div>
+                <label for="search-general" data-label="lbl_search_general">Busca geral (Código, Nome, Descrição, Local ou Tag)</label>
+                <input id="search-general" type="text" placeholder="Digite para pesquisar..." oninput="renderBusca()" />
+              </div>
+              <div style="min-width:170px;">
+                <label for="filter-tipo" data-label="lbl_filter_tipo">Tipo do Item</label>
+                <select id="filter-tipo" onchange="renderBusca()">
+                  <option value="ALL">Todos (Físico e Virtual)</option>
+                  <option value="FISICO">Apenas Físico</option>
+                  <option value="VIRTUAL">Apenas Virtual</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button type="button" class="btn-secondary" onclick="clearSearchFilters()">Limpar Filtros</button>
+              </div>
+            </div>
+
+            <div class="grid-5">
+              <div>
+                <label for="filter-local" data-label="field_local">Local</label>
+                <input id="filter-local" type="text" placeholder="Ex.: Sala A, Drive..." oninput="renderBusca()" />
+              </div>
+              <div>
+                <label for="filter-codigo" data-label="field_codigo">Código</label>
+                <input id="filter-codigo" type="text" placeholder="Ex.: FIS-001" oninput="renderBusca()" />
+              </div>
+              <div>
+                <label for="filter-nome" data-label="field_nome">Nome</label>
+                <input id="filter-nome" type="text" placeholder="Nome do arquivo..." oninput="renderBusca()" />
+              </div>
+              <div>
+                <label for="filter-descricao" data-label="field_descricao">Descrição</label>
+                <input id="filter-descricao" type="text" placeholder="Palavras na descrição..." oninput="renderBusca()" />
+              </div>
+              <div>
+                <label for="filter-tag" data-label="field_tags">Tags (vírgula, hífen ou espaço)</label>
+                <input id="filter-tag" type="text" placeholder="Ex.: financeiro, rh-2026 ou contratos rh" oninput="renderBusca()" />
+              </div>
+            </div>
+
+            <div class="tags-quick" id="quick-tags-bar"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-label="field_codigo">Código</th>
+                  <th>Tipo</th>
+                  <th data-label="field_nome">Nome</th>
+                  <th data-label="field_local">Local</th>
+                  <th>Data Cadastro</th>
+                  <th data-label="field_descricao">Descrição</th>
+                  <th data-label="field_tags">Tags</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="busca-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PÁGINA: CADASTRO -->
+        <div id="page-cadastro" class="page-section hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title" data-label="nav_cadastro">Cadastro</h2>
+              <p id="cadastro-subtitle" class="page-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 id="cadastro-form-title" style="font-size:1rem;">Novo Cadastro</h3>
+                <span id="cadastro-mode-badge" class="badge badge-blue"></span>
+              </div>
+
+              <form id="cadastro-form" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="grid-2">
+                  <div>
+                    <label for="cad-tipo">Modalidade do Cadastro</label>
+                    <select id="cad-tipo" onchange="onCadastroTipoChange()">
+                      <option value="FISICO">Cadastro Físico (item físico em local)</option>
+                      <option value="VIRTUAL">Cadastro Virtual (link, arquivo digital, nuvem)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cad-data">Data de Cadastro</label>
+                    <input id="cad-data" type="date" required />
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div>
+                    <label for="cad-codigo" data-label="field_codigo">Código</label>
+                    <input id="cad-codigo" type="text" placeholder="Ex.: FIS-105 ou VRT-204" required />
+                  </div>
+                  <div>
+                    <label for="cad-nome" data-label="field_nome">Nome</label>
+                    <input id="cad-nome" type="text" placeholder="Nome identificador" required />
+                  </div>
+                </div>
+
+                <div>
+                  <label id="cad-local-label" for="cad-local" data-label="field_local">Local</label>
+                  <input id="cad-local" type="text" placeholder="Ex.: Galpão 1 • Estante B • Caixa 09" required />
+                  <small id="cad-local-help" style="color:var(--text-muted); font-size:0.75rem;"></small>
+                </div>
+
+                <div id="cad-virtual-extras" class="hidden" style="border:1px solid var(--border); background:var(--bg-subtle); padding:12px; border-radius:8px; display:flex; flex-direction:column; gap:10px;">
+                  <div>
+                    <label for="cad-link">Link Virtual (URL / Caminho Web)</label>
+                    <input id="cad-link" type="url" placeholder="https://..." />
+                  </div>
+                  <div>
+                    <label for="cad-img-file">Nome da Imagem na Pasta Local (Ex.: foto-001.jpg)</label>
+                    <input id="cad-img-file" type="text" placeholder="Ex.: item-001.jpg ou subpasta/foto.png" oninput="renderCadastroVirtualImagePreview()" />
+                    <div id="cad-virtual-img-preview" style="margin-top:8px;"></div>
+                  </div>
+                  <div>
+                    <label for="cad-files">Anexar Arquivos Virtuais (um ou mais arquivos)</label>
+                    <input id="cad-files" type="file" multiple onchange="onCadastroFilesChange(event)" />
+                    <div id="cad-files-preview" style="margin-top:6px; font-size:0.78rem; color:var(--text-muted);"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="cad-descricao" data-label="field_descricao">Descrição</label>
+                  <textarea id="cad-descricao" rows="3" placeholder="Detalhes do item, observações, estado ou conteúdo..." required></textarea>
+                </div>
+
+                <div>
+                  <label for="cad-tags" data-label="field_tags">Tags (separadas por vírgula, hífen ou espaço)</label>
+                  <input id="cad-tags" type="text" placeholder="Ex.: contratos, rh, urgente" />
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+                  <button type="reset" class="btn-secondary" onclick="setTimeout(resetCadastroVirtualFields, 0)">Limpar</button>
+                  <button type="submit" id="cad-submit-btn" class="btn-primary">Enviar</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:1rem; margin-bottom:12px;">Minhas Solicitações / Histórico Recente</h3>
+              <div id="minhas-solicitacoes-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PÁGINA: EDITAR ITENS ATIVOS E TAGS RÁPIDAS (MENU LATERAL) -->
+        <div id="page-editar" class="page-section hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title" data-label="nav_editar">Editar</h2>
+              <p class="page-subtitle">Edite ou apague itens ativos e gerencie tags rápidas em um só lugar.</p>
+            </div>
+          </div>
+
+          <div class="card" id="editar-quick-tags-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <h3 style="font-size:1rem;">Tags Rápidas</h3>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Crie, edite ou apague tags rápidas usadas nos filtros da busca.</p>
+              </div>
+              <button type="button" class="btn-primary btn-sm" onclick="openCreateQuickTagModal()">+ Nova Tag Rápida</button>
+            </div>
+            <div class="tags-quick" id="editar-quick-tags-list"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <label for="edit-page-filter">Filtrar itens para edição (Código, Nome, Local ou Tag)</label>
+            <input id="edit-page-filter" type="text" placeholder="Digite para localizar um item..." oninput="renderEditarPage()" />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-label="field_codigo">Código</th>
+                  <th>Tipo</th>
+                  <th data-label="field_nome">Nome</th>
+                  <th data-label="field_local">Local</th>
+                  <th>Data Cadastro</th>
+                  <th data-label="field_descricao">Descrição</th>
+                  <th data-label="field_tags">Tags</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="editar-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PÁGINA: PEDIDOS E RECUSADOS -->
+        <div id="page-pedidos" class="page-section hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title" data-label="nav_pedidos">Pedidos</h2>
+              <p class="page-subtitle">Analise pedidos de novo cadastro ou alteração, edite com Salvar, aceite ou recuse.</p>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button type="button" id="subtab-pendentes" class="subtab-btn active" onclick="switchPedidosSubtab('PENDENTES')">
+              Pedidos Pendentes <span id="count-pendentes" class="badge badge-warn" style="margin-left:4px;">0</span>
+            </button>
+            <button type="button" id="subtab-recusados" class="subtab-btn" onclick="switchPedidosSubtab('RECUSADOS')">
+              Recusados (até 1 ano) <span id="count-recusados" class="badge badge-danger" style="margin-left:4px;">0</span>
+            </button>
+          </div>
+
+          <div id="pedidos-pendentes-wrap"></div>
+          <div id="pedidos-recusados-wrap" class="hidden"></div>
+        </div>
+
+        <!-- PÁGINA: NOTIFICAÇÕES -->
+        <div id="page-notificacoes" class="page-section hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title" data-label="nav_notificacoes">Notificações</h2>
+              <p id="notif-subtitle" class="page-subtitle"></p>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" onclick="markAllNotificationsRead()">Marcar todas como lidas</button>
+          </div>
+
+          <div id="admin-notif-composer" class="card hidden">
+            <h3 style="font-size:1rem; margin-bottom:10px;">Enviar Comunicado (Administrador)</h3>
+            <form id="admin-notif-form" class="grid-2" style="gap:12px;">
+              <div>
+                <label for="notif-target">Destinatário</label>
+                <select id="notif-target">
+                  <option value="ALL">Todos os usuários</option>
+                  <option value="GERENTE">Apenas Gerenciador(es)</option>
+                </select>
+              </div>
+              <div>
+                <label for="notif-title">Título do aviso</label>
+                <input id="notif-title" type="text" placeholder="Ex.: Atualização de localização no Galpão A" required />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label for="notif-message">Mensagem / Informação</label>
+                <textarea id="notif-message" rows="2" placeholder="Escreva o comunicado..." required></textarea>
+              </div>
+              <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn-primary">Enviar Notificação</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="notifications-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- PÁGINA: PAINEL DO ADMINISTRADOR -->
+        <div id="page-admin" class="page-section hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title" data-label="nav_admin">Administração</h2>
+              <p class="page-subtitle">Controle total de usuários, acessos, nomes de funções e rótulos do site.</p>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button type="button" class="subtab-btn active" id="admin-tab-users" onclick="switchAdminTab('USERS')">Usuários e Acessos</button>
+            <button type="button" class="subtab-btn" id="admin-tab-roles" onclick="switchAdminTab('ROLES')">Nomes das Funções</button>
+            <button type="button" class="subtab-btn" id="admin-tab-labels" onclick="switchAdminTab('LABELS')">Rótulos e Nomes do Site</button>
+            <button type="button" class="subtab-btn" id="admin-tab-logo" onclick="switchAdminTab('LOGO')">Logo / Imagem</button>
+            <button type="button" class="subtab-btn" id="admin-tab-pasta" onclick="switchAdminTab('PASTA')">Excel &amp; Pasta Imagens</button>
+            <button type="button" class="subtab-btn" id="admin-tab-banco" onclick="switchAdminTab('BANCO')">Banco de Dados</button>
+          </div>
+
+          <div id="admin-section-users">
+            <div class="card">
+              <h3 style="font-size:1rem; margin-bottom:12px;">Criar Novo Usuário</h3>
+              <form id="create-user-form" class="grid-5" style="gap:10px; align-items:end;">
+                <div>
+                  <label for="new-u-name">Nome completo</label>
+                  <input id="new-u-name" type="text" placeholder="Ex.: Ana Souza" required />
+                </div>
+                <div>
+                  <label for="new-u-username">Usuário / Login</label>
+                  <input id="new-u-username" type="text" placeholder="Ex.: ana.souza" required />
+                </div>
+                <div>
+                  <label for="new-u-pass">Senha</label>
+                  <input id="new-u-pass" type="text" value="123" required />
+                </div>
+                <div>
+                  <label for="new-u-role">Função base</label>
+                  <select id="new-u-role">
+                    <option value="ADMIN">Administrador</option>
+                    <option value="GERENTE">Gerenciador</option>
+                    <option value="TRABALHADOR" selected>Trabalhador</option>
+                  </select>
+                </div>
+                <div>
+                  <button type="submit" class="btn-primary" style="width:100%;">Criar Usuário</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="admin-users-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+
+          <div id="admin-section-roles" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <h3 style="font-size:1rem;">Nomes das Funções / Perfis</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Ative Editar para alterar os nomes das funções e clique em Salvar.</p>
+              </div>
+              <div id="roles-edit-controls"></div>
+            </div>
+            <div class="grid-3" id="roles-editor-grid"></div>
+          </div>
+
+          <div id="admin-section-labels" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div>
+                <h3 style="font-size:1rem;">Editar Nomes e Rótulos do Site</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Ative Editar para alterar nomes de menus, telas e campos.</p>
+              </div>
+              <div id="labels-edit-controls"></div>
+            </div>
+            <div id="labels-editor-list" class="grid-2"></div>
+          </div>
+
+          <div id="admin-section-logo" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+              <div>
+                <h3 style="font-size:1rem;">Alterar Logo / Nome do Sistema</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Escolha uma imagem, cole um link ou altere o nome — tudo atualiza na hora.</p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" onclick="clearCustomLogoInstant()">Remover Imagem</button>
+            </div>
+
+            <div class="grid-2" style="gap:14px; align-items:start;">
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div>
+                  <label for="admin-logo-name">Nome da Logo / Sistema</label>
+                  <input id="admin-logo-name" type="text" placeholder="Ex.: CNCTEX" oninput="handleAdminLogoNameInstant(event)" />
+                </div>
+                <div>
+                  <label for="admin-logo-file">Enviar imagem do computador</label>
+                  <input id="admin-logo-file" type="file" accept="image/*" onchange="handleAdminLogoFileInstant(event)" />
+                </div>
+                <div>
+                  <label for="admin-logo-url">Ou colocar link (URL) da imagem</label>
+                  <input id="admin-logo-url" type="url" placeholder="https://..." oninput="handleAdminLogoUrlInstant(event)" />
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:14px; padding:14px; border:1px solid var(--border-light); border-radius:10px; background:var(--bg-subtle);">
+                <div class="login-logo" id="admin-logo-preview" style="width:68px; height:68px;"></div>
+                <div>
+                  <div style="font-size:0.88rem; font-weight:600;">Atualização Instantânea</div>
+                  <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
+                    A mudança aparece imediatamente na tela de login, no menu lateral e aqui.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-section-pasta" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+              <div>
+                <h3 style="font-size:1rem;">Banco em Excel (.CSV) + Pasta Local de Imagens</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Vincule a pasta de imagens do seu computador para exibir e importar/exportar junto da planilha Excel.</p>
+              </div>
+              <div class="actions-cell">
+                <button type="button" class="btn-primary btn-sm" onclick="selectLocalImagesFolder()">Selecionar Pasta de Imagens</button>
+                <button type="button" class="btn-secondary btn-sm" onclick="clearLocalImagesFolder()">Limpar Pasta</button>
+              </div>
+            </div>
+
+            <div class="info-box" style="margin-bottom:14px;">
+              <div><strong>Pasta vinculada:</strong> <span id="local-folder-status-label">Nenhuma pasta selecionada</span></div>
+              <div style="margin-top:4px; font-size:0.78rem; color:var(--text-muted);">
+                Dica: salve sua planilha Excel como <strong>CSV UTF-8 (delimitado por ponto e vírgula)</strong> na mesma pasta do projeto e mantenha as imagens dentro da pasta escolhida.
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary btn-sm" onclick="exportItemsCSV()">Exportar Excel (.CSV)</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="triggerImportCSV()">Importar Excel (.CSV)</button>
+            </div>
+          </div>
+
+          <div id="admin-section-banco" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+              <div>
+                <h3 style="font-size:1rem;">Visualização do Banco de Dados &amp; Local</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted);">Informe o local do banco de dados / pasta de imagens e visualize ou insira registros diretamente.</p>
+              </div>
+              <div class="actions-cell">
+                <button type="button" class="btn-secondary btn-sm" onclick="selectLocalImagesFolder()">Escolher Pasta</button>
+                <button type="button" class="btn-secondary btn-sm" onclick="exportItemsCSV()">Exportar .CSV</button>
+                <button type="button" class="btn-secondary btn-sm" onclick="triggerImportCSV()">Importar .CSV</button>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--bg-subtle); margin-bottom:14px;">
+              <h4 style="font-size:0.92rem; margin-bottom:10px;">Local do Banco de Dados</h4>
+              <div class="grid-2" style="gap:10px; align-items:end;">
+                <div>
+                  <label for="admin-db-location-input">Caminho ou Local do Banco (Ex.: C:\CNCTEX\banco.csv ou Pasta Compartilhada)</label>
+                  <input id="admin-db-location-input" type="text" placeholder="Ex.: C:\CNCTEX\dados\banco-cnctex.csv" />
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn-primary btn-sm" onclick="saveAdminDbLocation()">Salvar Local</button>
+                  <span id="admin-db-location-badge" class="badge badge-blue">Sem local definido</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--bg-subtle); margin-bottom:14px;">
+              <h4 style="font-size:0.92rem; margin-bottom:10px;">Inserir Registro Direto no Banco</h4>
+              <form id="admin-db-insert-form" class="grid-5" style="gap:10px; align-items:end;">
+                <div>
+                  <label for="db-ins-codigo">Código</label>
+                  <input id="db-ins-codigo" type="text" placeholder="Ex.: BD-001" required />
+                </div>
+                <div>
+                  <label for="db-ins-tipo">Tipo</label>
+                  <select id="db-ins-tipo">
+                    <option value="FISICO">Físico</option>
+                    <option value="VIRTUAL">Virtual</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="db-ins-nome">Nome</label>
+                  <input id="db-ins-nome" type="text" placeholder="Nome do registro" required />
+                </div>
+                <div>
+                  <label for="db-ins-local">Local</label>
+                  <input id="db-ins-local" type="text" placeholder="Local físico ou virtual" required />
+                </div>
+                <div>
+                  <button type="submit" class="btn-primary btn-sm" style="width:100%;">+ Inserir no Banco</button>
+                </div>
+                <div style="grid-column: 1 / span 3;">
+                  <label for="db-ins-desc">Descrição</label>
+                  <input id="db-ins-desc" type="text" placeholder="Descrição do registro" required />
+                </div>
+                <div>
+                  <label for="db-ins-img">Imagem (arquivo da pasta)</label>
+                  <input id="db-ins-img" type="text" placeholder="Ex.: foto-01.jpg" />
+                </div>
+                <div>
+                  <label for="db-ins-tags">Tags</label>
+                  <input id="db-ins-tags" type="text" placeholder="tag1, tag2" />
+                </div>
+              </form>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label for="admin-db-filter">Filtrar Registros do Banco</label>
+              <input id="admin-db-filter" type="text" placeholder="Pesquisar por código, nome, local, imagem ou tag..." oninput="renderAdminDbTable()" />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Tipo</th>
+                    <th>Nome</th>
+                    <th>Local</th>
+                    <th>Imagem</th>
+                    <th>Descrição</th>
+                    <th>Tags</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-db-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size:1.05rem;"></h3>
+        <button type="button" class="btn-secondary btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <input type="file" id="import-file-input" accept=".csv,.xls,.xlsx,.txt" class="hidden" onchange="handleImportFileSelected(event)" />
+  <div id="toast-container"></div>
+
+  <script>
+    // =========================================================================
+    // DADOS INICIAIS, PERMISSÕES E RÓTULOS DO SISTEMA
+    // =========================================================================
+    const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+    const THEME_STORAGE_KEY = 'arquivofisico_theme';
+
+    const DEFAULT_ROLE_NAMES = {
+      ADMIN: 'Administrador',
+      GERENTE: 'Gerenciador',
+      TRABALHADOR: 'Trabalhador'
+    };
+
+    const DEFAULT_LABELS = {
+      app_name: 'CNCTEX',
+      app_subtitle: 'Físico & Virtual',
+      nav_busca: 'Busca',
+      nav_cadastro: 'Cadastro',
+      nav_editar: 'Editar',
+      nav_pedidos: 'Pedidos',
+      nav_notificacoes: 'Notificações',
+      nav_admin: 'Administração',
+      lbl_search_general: 'Busca geral (Código, Nome, Descrição, Local ou Tag)',
+      lbl_filter_tipo: 'Tipo do Item',
+      field_codigo: 'Código',
+      field_nome: 'Nome',
+      field_local: 'Local',
+      field_descricao: 'Descrição',
+      field_tags: 'Tags'
+    };
+
+    const DEFAULT_ACCESS_BY_ROLE = {
+      ADMIN: {
+        busca: true,
+        cadastro: true,
+        editar: true,
+        pedidos: true,
+        notificacoes: true,
+        admin: true,
+        canDirectCreate: true,
+        canDirectEdit: true,
+        canDirectDelete: true,
+        canApprovePedidos: true,
+        canExportImport: true
+      },
+      GERENTE: {
+        busca: true,
+        cadastro: true,
+        editar: true,
+        pedidos: true,
+        notificacoes: true,
+        admin: false,
+        canDirectCreate: true,
+        canDirectEdit: true,
+        canDirectDelete: true,
+        canApprovePedidos: true,
+        canExportImport: true
+      },
+      TRABALHADOR: {
+        busca: true,
+        cadastro: true,
+        editar: false,
+        pedidos: false,
+        notificacoes: true,
+        admin: false,
+        canDirectCreate: false,
+        canDirectEdit: false,
+        canDirectDelete: false,
+        canApprovePedidos: false,
+        canExportImport: false
+      }
+    };
+
+    function getTodayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function createInitialState() {
+      return {
+        currentUserId: null,
+        activePage: 'busca',
+        pedidosSubtab: 'PENDENTES',
+        adminTab: 'USERS',
+        dbLocationPath: '',
+        selectedQuickTag: '',
+        quickTags: [],
+        customLogoSrc: '',
+        roleNames: { ...DEFAULT_ROLE_NAMES },
+        labels: { ...DEFAULT_LABELS },
+        users: [
+          {
+            id: 'u-cristiano',
+            name: 'Cristiano',
+            username: 'Cristiano',
+            password: '103515',
+            role: 'ADMIN',
+            active: true,
+            access: { ...DEFAULT_ACCESS_BY_ROLE.ADMIN }
+          },
+          {
+            id: 'u-kaue',
+            name: 'Kaue',
+            username: 'Kaue',
+            password: '123',
+            role: 'GERENTE',
+            active: true,
+            access: { ...DEFAULT_ACCESS_BY_ROLE.GERENTE }
+          },
+          {
+            id: 'u-lucas',
+            name: 'lucas',
+            username: 'lucas',
+            password: '123',
+            role: 'TRABALHADOR',
+            active: true,
+            access: { ...DEFAULT_ACCESS_BY_ROLE.TRABALHADOR }
+          }
+        ],
+        items: [],
+        pedidos: [],
+        notifications: [],
+        ui: {
+          editingRoles: false,
+          editingLabels: false,
+          editingPedidoId: null
+        }
+      };
+    }
+
+    let state = createInitialState();
+    let pendingCadastroFiles = [];
+    let pendingImportRows = null;
+    let localImagesMap = new Map();
+    let localFolderName = '';
+    // UTILITÁRIOS GERAIS E FORMATAÇÃO
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function parseTags(input) {
+      const rawList = Array.isArray(input) ? input : String(input || '').split(/[,;\-\s]+/);
+      const seen = new Set();
+      const result = [];
+      for (const part of rawList) {
+        const cleaned = part.trim();
+        if (!cleaned) continue;
+        const key = normalizeText(cleaned);
+        if (!seen.has(key)) {
+          seen.add(key);
+          result.push(cleaned);
+        }
+      }
+      return result;
+    }
+
+    function formatDatePtBr(dateStr) {
+      if (!dateStr) return '—';
+      const parts = String(dateStr).split('-');
+      if (parts.length === 3) {
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+      return escapeHTML(dateStr);
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return '—';
+      try {
+        return new Date(ts).toLocaleString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return '—';
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function getCurrentUser() {
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    function getUserById(id) {
+      return state.users.find(u => u.id === id) || null;
+    }
+
+    function getRoleName(roleKey) {
+      return (state.roleNames && state.roleNames[roleKey]) || DEFAULT_ROLE_NAMES[roleKey] || roleKey;
+    }
+
+    function getLabel(key) {
+      return (state.labels && state.labels[key]) || DEFAULT_LABELS[key] || key;
+    }
+
+    function isProtectedAdminAccount(user) {
+      const current = getCurrentUser();
+      if (!user) return false;
+      return user.id === 'u-cristiano' || (current && current.id === user.id && user.role === 'ADMIN');
+    }
+
+    // =========================================================================
+    // TEMA CLARO / ESCURO E LOGO CNCTEX
+    // =========================================================================
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+
+      const labelText = isDark ? 'Modo Claro' : 'Modo Escuro';
+      const symbolText = isDark ? '☀' : '◐';
+      ['login-theme-label', 'topbar-theme-label'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = labelText;
+      });
+      ['login-theme-icon', 'topbar-theme-icon'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = symbolText;
+      });
+    }
+
+    function toggleDarkMode() {
+      const currentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(currentlyDark ? 'light' : 'dark');
+    }
+
+    function getDefaultCnctexLogoSVG() {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo CNCTEX">
+          <defs>
+            <radialGradient id="cnctexDarkCircleGrad" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#1e3a8a" />
+              <stop offset="65%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#060b18" />
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="59" fill="url(#cnctexDarkCircleGrad)" stroke="#1d4ed8" stroke-width="2" />
+          <text x="60" y="66" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="18.5" letter-spacing="1.4">CNCTEX</text>
+        </svg>
+      `;
+    }
+
+    function getBrandLogoHTML() {
+      const customSrc = (state.customLogoSrc || '').trim();
+      if (customSrc) {
+        return `<img src="${escapeHTML(customSrc)}" alt="Logo do sistema" onerror="this.style.display='none'; this.parentElement.innerHTML = getDefaultCnctexLogoSVG();" />`;
+      }
+      return getDefaultCnctexLogoSVG();
+    }
+
+    function renderBrandLogos() {
+      const html = getBrandLogoHTML();
+      ['login-brand-logo', 'sidebar-brand-logo', 'admin-logo-preview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    function handleAdminLogoNameInstant(event) {
+      const val = (event.target.value || '').trim();
+      state.labels.app_name = val || 'CNCTEX';
+      applyLabelsToDOM();
+    }
+
+    function handleAdminLogoFileInstant(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Selecione um arquivo de imagem válido.', 'warn');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const rawSrc = String(reader.result || '');
+        const img = new Image();
+        img.onload = () => {
+          try {
+            // Redimensiona e comprime automaticamente para caber na sincronização sem estourar o limite
+            const maxDim = 220;
+            let width = img.width || maxDim;
+            let height = img.height || maxDim;
+            if (width > height) {
+              if (width > maxDim) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              }
+            } else if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, width);
+            canvas.height = Math.max(1, height);
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              state.customLogoSrc = rawSrc;
+              renderBrandLogos();
+              showToast('Logo atualizada na hora!', 'success');
+              return;
+            }
+
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let quality = 0.85;
+            let compressed = canvas.toDataURL('image/jpeg', quality);
+            while (compressed.length > 260000 && quality > 0.35) {
+              quality -= 0.1;
+              compressed = canvas.toDataURL('image/jpeg', quality);
+            }
+
+            state.customLogoSrc = compressed;
+            const urlInput = document.getElementById('admin-logo-url');
+            if (urlInput) urlInput.value = '';
+            renderBrandLogos();
+            showToast('Logo ajustada e atualizada na hora!', 'success');
+          } catch (err) {
+            state.customLogoSrc = rawSrc;
+            renderBrandLogos();
+            showToast('Logo atualizada na hora!', 'success');
+          }
+        };
+        img.onerror = () => {
+          showToast('Não foi possível ler essa imagem. Tente outro arquivo ou URL.', 'warn');
+        };
+        img.src = rawSrc;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAdminLogoUrlInstant(event) {
+      const url = (event.target.value || '').trim();
+      state.customLogoSrc = url;
+      renderBrandLogos();
+    }
+
+    function clearCustomLogoInstant() {
+      state.customLogoSrc = '';
+      const fileInput = document.getElementById('admin-logo-file');
+      const urlInput = document.getElementById('admin-logo-url');
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      renderBrandLogos();
+      showToast('Logo padrão restaurada.', 'info');
+    }
+
+    // =========================================================================
+    // AUTENTICAÇÃO E NAVEGAÇÃO
+    // =========================================================================
+    function loginAsUser(usernameOrEmail, password) {
+      const errEl = document.getElementById('login-error');
+      const needle = normalizeText(usernameOrEmail);
+      const found = state.users.find(
+        u => u.active && (normalizeText(u.username) === needle || normalizeText(u.name) === needle) && u.password === password
+      );
+
+      if (!found) {
+        if (errEl) {
+          errEl.textContent = 'Usuário ou senha inválidos (ou usuário inativo).';
+          errEl.classList.remove('hidden');
+        }
+        return false;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      state.currentUserId = found.id;
+      const pagesOrder = ['busca', 'cadastro', 'editar', 'pedidos', 'notificacoes', 'admin'];
+      state.activePage = pagesOrder.find(p => found.access[p]) || 'busca';
+
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+
+      purgeExpiredRejectedPedidos();
+      renderAll();
+      showToast(`Bem-vindo(a), ${found.name}!`, 'success');
+      return true;
+    }
+
+    function logout() {
+      state.currentUserId = null;
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) sidebar.classList.remove('open');
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      const form = document.getElementById('login-form');
+      if (form) form.reset();
+      renderBrandLogos();
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) sidebar.classList.toggle('open');
+    }
+
+    function navigateTo(pageKey) {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (!user.access[pageKey]) {
+        showToast('Você não tem permissão para acessar esta aba.', 'warn');
+        return;
+      }
+      state.activePage = pageKey;
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) sidebar.classList.remove('open');
+      renderAll();
+    }
+
+    function isNotificationForUser(notif, user) {
+      if (!user) return false;
+      if (notif.toUserId === 'ALL') return true;
+      if (notif.toUserId === user.id) return true;
+      if (notif.toUserId === user.role) return true;
+      return false;
+    }
+
+    function isNotificationReadByUser(notif, user) {
+      if (!user) return true;
+      if (notif.toUserId === 'ALL') {
+        return Array.isArray(notif.readBy) && notif.readBy.includes(user.id);
+      }
+      return Boolean(notif.read);
+    }
+
+    function getUnreadNotificationsCount(user) {
+      if (!user) return 0;
+      return state.notifications.filter(n => isNotificationForUser(n, user) && !isNotificationReadByUser(n, user)).length;
+    }
+
+    // =========================================================================
+    // RÓTULOS E MODAIS
+    // =========================================================================
+    function applyLabelsToDOM() {
+      document.querySelectorAll('[data-label]').forEach(el => {
+        const key = el.getAttribute('data-label');
+        if (key && state.labels[key]) {
+          el.textContent = state.labels[key];
+        }
+      });
+      document.title = `${getLabel('app_name')} — ${getLabel('nav_busca')}`;
+    }
+
+    function openModal({ title, bodyHTML, footerHTML }) {
+      document.getElementById('modal-title').textContent = title || '';
+      document.getElementById('modal-body').innerHTML = bodyHTML || '';
+      document.getElementById('modal-footer').innerHTML = footerHTML || '';
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.getElementById('modal-body').innerHTML = '';
+      document.getElementById('modal-footer').innerHTML = '';
+    }
+
+    function openLabelsModal() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'ADMIN') return;
+      const keys = Object.keys(DEFAULT_LABELS);
+      const bodyHTML = keys
+        .map(
+          k => `
+          <div>
+            <label for="mdl-lbl-${escapeHTML(k)}">${escapeHTML(k)} (padrão: ${escapeHTML(DEFAULT_LABELS[k])})</label>
+            <input id="mdl-lbl-${escapeHTML(k)}" type="text" value="${escapeHTML(getLabel(k))}" />
+          </div>
+        `
+        )
+        .join('');
+
+      openModal({
+        title: 'Editar Rótulos do Site',
+        bodyHTML,
+        footerHTML: `
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button type="button" id="mdl-save-labels-btn" class="btn-primary" onclick="saveLabelsFromModal()">Salvar</button>
+        `
+      });
+    }
+
+    function saveLabelsFromModal() {
+      Object.keys(DEFAULT_LABELS).forEach(k => {
+        const inp = document.getElementById(`mdl-lbl-${k}`);
+        if (inp) {
+          const val = inp.value.trim();
+          state.labels[k] = val || DEFAULT_LABELS[k];
+        }
+      });
+      closeModal();
+      renderAll();
+      showToast('Rótulos do site atualizados!', 'success');
+    }
+
+    // =========================================================================
+    // BUSCA E CONSULTA
+    // =========================================================================
+    function clearSearchFilters() {
+      ['search-general', 'filter-local', 'filter-codigo', 'filter-nome', 'filter-descricao', 'filter-tag'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const tipoEl = document.getElementById('filter-tipo');
+      if (tipoEl) tipoEl.value = 'ALL';
+      state.selectedQuickTag = '';
+      renderBusca();
+    }
+
+    function toggleQuickTagFilter(tag) {
+      const filterInput = document.getElementById('filter-tag');
+      if (state.selectedQuickTag === tag) {
+        state.selectedQuickTag = '';
+        if (filterInput) filterInput.value = '';
+      } else {
+        state.selectedQuickTag = tag;
+        if (filterInput) filterInput.value = tag;
+      }
+      renderBusca();
+    }
+
+    function getFilteredItems() {
+      const qGeneral = normalizeText(document.getElementById('search-general')?.value || '');
+      const tipo = document.getElementById('filter-tipo')?.value || 'ALL';
+      const qLocal = normalizeText(document.getElementById('filter-local')?.value || '');
+      const qCodigo = normalizeText(document.getElementById('filter-codigo')?.value || '');
+      const qNome = normalizeText(document.getElementById('filter-nome')?.value || '');
+      const qDesc = normalizeText(document.getElementById('filter-descricao')?.value || '');
+      const requiredTags = parseTags(document.getElementById('filter-tag')?.value || '').map(normalizeText);
+
+      return state.items.filter(item => {
+        if (tipo !== 'ALL' && item.tipo !== tipo) return false;
+        if (qLocal && !normalizeText(item.local).includes(qLocal)) return false;
+        if (qCodigo && !normalizeText(item.codigo).includes(qCodigo)) return false;
+        if (qNome && !normalizeText(item.nome).includes(qNome)) return false;
+        if (qDesc && !normalizeText(item.descricao).includes(qDesc)) return false;
+
+        const itemTagsNorm = (item.tags || []).map(normalizeText);
+        if (requiredTags.length > 0) {
+          const allMatched = requiredTags.every(req => itemTagsNorm.some(t => t.includes(req)));
+          if (!allMatched) return false;
+        }
+
+        if (qGeneral) {
+          const blob = normalizeText(
+            [
+              item.codigo,
+              item.nome,
+              item.local,
+              item.descricao,
+              ...(item.tags || []),
+              item.linkVirtual || ''
+            ].join(' ')
+          );
+          if (!blob.includes(qGeneral)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderBusca() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const actionsEl = document.getElementById('busca-actions');
+      if (actionsEl) {
+        if (user.access.canExportImport) {
+          actionsEl.innerHTML = `
+            <button type="button" class="btn-primary btn-sm" onclick="selectLocalImagesFolder()">Pasta Imagens</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="exportItemsCSV()">Exportar .CSV</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="triggerImportCSV()">Importar .CSV</button>
+          `;
+        } else {
+          actionsEl.innerHTML = '';
+        }
+      }
+
+      const quickBar = document.getElementById('quick-tags-bar');
+      if (quickBar) {
+        const pills = (state.quickTags || [])
+          .map(tag => {
+            const activeClass = state.selectedQuickTag === tag ? 'active' : '';
+            return `<button type="button" class="tag-pill ${activeClass}" onclick="toggleQuickTagFilter('${escapeHTML(tag)}')">#${escapeHTML(tag)}</button>`;
+          })
+          .join('');
+        quickBar.innerHTML = `<span style="font-size:0.76rem; color:var(--text-muted); font-weight:600;">Tags rápidas:</span>${pills}`;
+      }
+
+      const tbody = document.getElementById('busca-tbody');
+      if (!tbody) return;
+
+      const filtered = getFilteredItems();
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-state">
+                <strong>Nenhum item encontrado</strong>
+                <p>Tente ajustar ou limpar os filtros de pesquisa.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(item => {
+          const tipoBadge =
+            item.tipo === 'VIRTUAL'
+              ? '<span class="badge badge-virtual">Virtual</span>'
+              : '<span class="badge badge-fisico">Físico</span>';
+
+          const tagsHtml = (item.tags || [])
+            .map(t => `<span class="badge badge-blue" style="margin:1px;">#${escapeHTML(t)}</span>`)
+            .join('');
+
+          const linkInfo = item.linkVirtual
+            ? `<div style="margin-top:4px;"><a href="${escapeHTML(item.linkVirtual)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-size:0.76rem; text-decoration:underline;">Abrir link</a></div>`
+            : '';
+
+          const imgName = (item.imagemArquivo || '').trim();
+          const imgInfo = imgName
+            ? `<div style="margin-top:4px; font-size:0.74rem; color:var(--text-muted);">Imagem: <strong>${escapeHTML(imgName)}</strong> ${resolveLocalImageUrl(imgName) ? '<span class="badge badge-success" style="padding:0 6px; font-size:0.68rem;">Na pasta</span>' : ''}</div>`
+            : '';
+
+          const filesCount = (item.arquivosVirtuais || []).length;
+          const filesInfo =
+            filesCount > 0
+              ? `<div style="margin-top:2px; font-size:0.74rem; color:var(--text-muted);">Arquivos: ${filesCount}</div>`
+              : '';
+
+          return `
+            <tr>
+              <td><strong>${escapeHTML(item.codigo)}</strong></td>
+              <td>${tipoBadge}</td>
+              <td>
+                <div style="font-weight:600;">${escapeHTML(item.nome)}</div>
+                ${linkInfo}
+                ${imgInfo}
+                ${filesInfo}
+              </td>
+              <td>${escapeHTML(item.local)}</td>
+              <td>${formatDatePtBr(item.dataCadastro)}</td>
+              <td style="max-width:260px;">${escapeHTML(item.descricao)}</td>
+              <td>${tagsHtml || '<span style="color:var(--text-muted); font-size:0.75rem;">—</span>'}</td>
+              <td>
+                <div class="actions-cell">
+                  <button type="button" class="btn-secondary btn-sm" onclick="openItemDetailsModal('${escapeHTML(item.id)}')">Detalhes</button>
+                  <button type="button" class="btn-secondary btn-sm" onclick="openSolicitarAlteracaoModal('${escapeHTML(item.id)}')">Solicitar Alteração</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function openItemDetailsModal(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const filesList =
+        (item.arquivosVirtuais || []).length > 0
+          ? `<ul style="padding-left:18px; font-size:0.84rem;">${item.arquivosVirtuais
+              .map(f => `<li>${escapeHTML(f.name)} (${Math.max(1, Math.round((f.size || 0) / 1024))} KB)</li>`)
+              .join('')}</ul>`
+          : '<span style="color:var(--text-muted); font-size:0.82rem;">Nenhum arquivo anexado.</span>';
+
+      const linkRow = item.linkVirtual
+        ? `<a href="${escapeHTML(item.linkVirtual)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:underline; word-break:break-all;">${escapeHTML(item.linkVirtual)}</a>`
+        : '<span style="color:var(--text-muted); font-size:0.82rem;">Não informado</span>';
+
+      const imgName = (item.imagemArquivo || '').trim();
+      const localImgSrc = resolveLocalImageUrl(imgName);
+      const imgBlock = imgName
+        ? `
+          <div>
+            <strong>Imagem do Arquivo Virtual (${escapeHTML(imgName)}):</strong>
+            <div style="margin-top:6px;">
+              ${
+                localImgSrc
+                  ? `<img src="${escapeHTML(localImgSrc)}" alt="${escapeHTML(imgName)}" style="max-width:100%; max-height:240px; border-radius:8px; border:1px solid var(--border);" />`
+                  : `<div class="info-box">Arquivo <strong>${escapeHTML(imgName)}</strong> registrado. Selecione a pasta local de imagens para visualizar a prévia aqui.</div>`
+              }
+            </div>
+          </div>
+        `
+        : '';
+
+      openModal({
+        title: `Detalhes — ${item.codigo}`,
+        bodyHTML: `
+          <div class="grid-2">
+            <div><strong>Tipo:</strong> ${item.tipo === 'VIRTUAL' ? 'Virtual' : 'Físico'}</div>
+            <div><strong>Data de Cadastro:</strong> ${formatDatePtBr(item.dataCadastro)}</div>
+          </div>
+          <div><strong>Nome:</strong> ${escapeHTML(item.nome)}</div>
+          <div><strong>Local:</strong> ${escapeHTML(item.local)}</div>
+          <div><strong>Descrição:</strong><p style="margin-top:4px; color:var(--text-muted);">${escapeHTML(item.descricao)}</p></div>
+          <div><strong>Tags:</strong> ${(item.tags || []).map(t => `<span class="badge badge-blue">#${escapeHTML(t)}</span>`).join(' ') || '—'}</div>
+          ${item.tipo === 'VIRTUAL' ? `<div><strong>Link Virtual:</strong><div style="margin-top:2px;">${linkRow}</div></div>${imgBlock}<div><strong>Arquivos Anexados:</strong><div style="margin-top:4px;">${filesList}</div></div>` : ''}
+        `,
+        footerHTML: `<button type="button" class="btn-primary" onclick="closeModal()">Fechar</button>`
+      });
+    }
+
+    function openSolicitarAlteracaoModal(itemId) {
+      const user = getCurrentUser();
+      const item = state.items.find(i => i.id === itemId);
+      if (!user || !item) return;
+
+      openModal({
+        title: `Solicitar Alteração — ${item.codigo}`,
+        bodyHTML: `
+          <div class="info-box">Sua solicitação será enviada para análise e aprovação.</div>
+          <div class="grid-2">
+            <div>
+              <label for="alt-codigo">Código</label>
+              <input id="alt-codigo" type="text" value="${escapeHTML(item.codigo)}" required />
+            </div>
+            <div>
+              <label for="alt-tipo">Tipo</label>
+              <select id="alt-tipo">
+                <option value="FISICO" ${item.tipo === 'FISICO' ? 'selected' : ''}>Físico</option>
+                <option value="VIRTUAL" ${item.tipo === 'VIRTUAL' ? 'selected' : ''}>Virtual</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="alt-nome">Nome</label>
+            <input id="alt-nome" type="text" value="${escapeHTML(item.nome)}" required />
+          </div>
+          <div>
+            <label for="alt-local">Local</label>
+            <input id="alt-local" type="text" value="${escapeHTML(item.local)}" required />
+          </div>
+          <div>
+            <label for="alt-link">Link Virtual (opcional)</label>
+            <input id="alt-link" type="url" value="${escapeHTML(item.linkVirtual || '')}" />
+          </div>
+          <div>
+            <label for="alt-descricao">Descrição</label>
+            <textarea id="alt-descricao" rows="3" required>${escapeHTML(item.descricao)}</textarea>
+          </div>
+          <div>
+            <label for="alt-tags">Tags</label>
+            <input id="alt-tags" type="text" value="${escapeHTML((item.tags || []).join(', '))}" />
+          </div>
+        `,
+        footerHTML: `
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button type="button" id="confirm-alt-pedido-btn" class="btn-primary" onclick="submitAlteracaoPedido('${escapeHTML(item.id)}')">Enviar Solicitação</button>
+        `
+      });
+    }
+
+    function submitAlteracaoPedido(itemId) {
+      const user = getCurrentUser();
+      const item = state.items.find(i => i.id === itemId);
+      if (!user || !item) return;
+
+      const codigo = document.getElementById('alt-codigo')?.value.trim();
+      const tipo = document.getElementById('alt-tipo')?.value || item.tipo;
+      const nome = document.getElementById('alt-nome')?.value.trim();
+      const local = document.getElementById('alt-local')?.value.trim();
+      const linkVirtual = document.getElementById('alt-link')?.value.trim() || '';
+      const descricao = document.getElementById('alt-descricao')?.value.trim();
+      const tags = parseTags(document.getElementById('alt-tags')?.value || '');
+
+      if (!codigo || !nome || !local || !descricao) {
+        showToast('Preencha Código, Nome, Local e Descrição.', 'warn');
+        return;
+      }
+
+      const pedido = {
+        id: `ped-${Date.now()}`,
+        kind: 'UPDATE',
+        status: 'PENDENTE',
+        createdBy: user.id,
+        createdAt: Date.now(),
+        targetItemId: item.id,
+        data: {
+          tipo,
+          codigo,
+          nome,
+          local,
+          dataCadastro: item.dataCadastro || getTodayISO(),
+          descricao,
+          tags,
+          linkVirtual,
+          arquivosVirtuais: item.arquivosVirtuais || []
+        },
+        rejectionReason: '',
+        rejectedAt: null
+      };
+
+      state.pedidos.unshift(pedido);
+      notifyApprovers(
+        'Solicitação de alteração enviada',
+        `${user.name} solicitou alteração no item ${codigo} (${nome}).`
+      );
+
+      closeModal();
+      renderAll();
+      showToast('Solicitação de alteração enviada para análise!', 'success');
+    }
+
+    // =========================================================================
+    // CADASTRO FÍSICO E VIRTUAL
+    // =========================================================================
+    function onCadastroTipoChange() {
+      const tipo = document.getElementById('cad-tipo')?.value || 'FISICO';
+      const virtualBox = document.getElementById('cad-virtual-extras');
+      const localHelp = document.getElementById('cad-local-help');
+      const localInput = document.getElementById('cad-local');
+
+      if (tipo === 'VIRTUAL') {
+        if (virtualBox) virtualBox.classList.remove('hidden');
+        if (localHelp) localHelp.textContent = 'Ex.: Pasta na nuvem, link do sistema ou repositório digital.';
+        if (localInput && !localInput.value) localInput.placeholder = 'Ex.: Nuvem Corporativa • Pasta Projetos';
+      } else {
+        if (virtualBox) virtualBox.classList.add('hidden');
+        if (localHelp) localHelp.textContent = 'Ex.: Prédio, sala, corredor, estante, prateleira ou caixa.';
+        if (localInput) localInput.placeholder = 'Ex.: Galpão 1 • Estante B • Caixa 09';
+      }
+    }
+
+    function onCadastroFilesChange(event) {
+      const files = Array.from(event.target.files || []);
+      pendingCadastroFiles = files.map(f => ({
+        name: f.name,
+        size: f.size,
+        type: f.type || 'application/octet-stream',
+        dataUrl: ''
+      }));
+      renderCadastroFilesPreview();
+    }
+
+    function renderCadastroFilesPreview() {
+      const prev = document.getElementById('cad-files-preview');
+      if (!prev) return;
+      if (!pendingCadastroFiles.length) {
+        prev.textContent = '';
+        return;
+      }
+      prev.innerHTML = pendingCadastroFiles
+        .map(f => `<span class="badge badge-blue" style="margin:2px;">${escapeHTML(f.name)} (${Math.max(1, Math.round(f.size / 1024))} KB)</span>`)
+        .join('');
+    }
+
+    function resetCadastroVirtualFields() {
+      pendingCadastroFiles = [];
+      renderCadastroFilesPreview();
+      const imgInput = document.getElementById('cad-img-file');
+      if (imgInput) imgInput.value = '';
+      renderCadastroVirtualImagePreview();
+      const dateInput = document.getElementById('cad-data');
+      if (dateInput) dateInput.value = getTodayISO();
+      onCadastroTipoChange();
+    }
+
+    function renderCadastroVirtualImagePreview() {
+      const box = document.getElementById('cad-virtual-img-preview');
+      if (!box) return;
+      const imgName = (document.getElementById('cad-img-file')?.value || '').trim();
+      if (!imgName) {
+        box.innerHTML = '';
+        return;
+      }
+      const url = resolveLocalImageUrl(imgName);
+      if (url) {
+        box.innerHTML = `<img src="${escapeHTML(url)}" alt="${escapeHTML(imgName)}" style="max-height:110px; border-radius:8px; border:1px solid var(--border);" />`;
+      } else {
+        box.innerHTML = `<span style="font-size:0.75rem; color:var(--text-muted);">Imagem "${escapeHTML(imgName)}" será salva no Excel (.CSV) e exibida ao vincular a pasta de imagens.</span>`;
+      }
+    }
+
+    function resolveLocalImageUrl(filename) {
+      if (!filename) return '';
+      const clean = String(filename).trim().replace(/\\/g, '/').toLowerCase();
+      if (localImagesMap.has(clean)) return localImagesMap.get(clean);
+      const baseName = clean.split('/').pop();
+      if (baseName && localImagesMap.has(baseName)) return localImagesMap.get(baseName);
+      return '';
+    }
+
+    async function selectLocalImagesFolder() {
+      try {
+        if (window.showDirectoryPicker) {
+          const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
+          localImagesMap.clear();
+          localFolderName = dirHandle.name || 'Pasta de Imagens';
+
+          async function scanDirectory(handle, prefix = '') {
+            for await (const [entryName, entryHandle] of handle.entries()) {
+              const relPath = prefix ? `${prefix}/${entryName}` : entryName;
+              if (entryHandle.kind === 'file') {
+                const file = await entryHandle.getFile();
+                if (file.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(file.name)) {
+                  const objectUrl = URL.createObjectURL(file);
+                  localImagesMap.set(file.name.toLowerCase(), objectUrl);
+                  localImagesMap.set(relPath.toLowerCase(), objectUrl);
+                }
+              } else if (entryHandle.kind === 'directory') {
+                await scanDirectory(entryHandle, relPath);
+              }
+            }
+          }
+
+          await scanDirectory(dirHandle);
+          updateLocalFolderUI();
+          renderAll();
+          showToast(`Pasta "${localFolderName}" vinculada (${localImagesMap.size} imagens).`, 'success');
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      const fallbackInput = document.createElement('input');
+      fallbackInput.type = 'file';
+      fallbackInput.webkitdirectory = true;
+      fallbackInput.directory = true;
+      fallbackInput.multiple = true;
+      fallbackInput.accept = 'image/*';
+      fallbackInput.onchange = (ev) => {
+        const files = Array.from(ev.target.files || []);
+        localImagesMap.clear();
+        files.forEach(file => {
+          if (file.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(file.name)) {
+            const objectUrl = URL.createObjectURL(file);
+            localImagesMap.set(file.name.toLowerCase(), objectUrl);
+            if (file.webkitRelativePath) {
+              const parts = file.webkitRelativePath.split('/');
+              if (!localFolderName && parts.length > 1) localFolderName = parts[0];
+              localImagesMap.set(file.webkitRelativePath.toLowerCase(), objectUrl);
+              localImagesMap.set(parts.slice(1).join('/').toLowerCase(), objectUrl);
+            }
+          }
+        });
+        if (!localFolderName) localFolderName = 'Pasta Selecionada';
+        updateLocalFolderUI();
+        renderAll();
+        showToast(`Pasta vinculada com ${localImagesMap.size} imagem(ns).`, 'success');
+      };
+      fallbackInput.click();
+    }
+
+    function clearLocalImagesFolder() {
+      localImagesMap.forEach((url) => {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      });
+      localImagesMap.clear();
+      localFolderName = '';
+      updateLocalFolderUI();
+      renderAll();
+      showToast('Pasta de imagens desvinculada.', 'info');
+    }
+
+    function updateLocalFolderUI() {
+      const label = document.getElementById('local-folder-status-label');
+      if (!label) return;
+      if (localFolderName) {
+        label.textContent = `${localFolderName} (${localImagesMap.size} imagem(ns) carregada(s))`;
+      } else {
+        label.textContent = 'Nenhuma pasta selecionada';
+      }
+    }
+
+    function handleCadastroSubmit(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const tipo = document.getElementById('cad-tipo')?.value || 'FISICO';
+      const dataCadastro = document.getElementById('cad-data')?.value || getTodayISO();
+      const codigo = document.getElementById('cad-codigo')?.value.trim();
+      const nome = document.getElementById('cad-nome')?.value.trim();
+      const local = document.getElementById('cad-local')?.value.trim();
+      const linkVirtual = tipo === 'VIRTUAL' ? (document.getElementById('cad-link')?.value.trim() || '') : '';
+      const imagemArquivo = tipo === 'VIRTUAL' ? (document.getElementById('cad-img-file')?.value.trim() || '') : '';
+      const arquivosVirtuais = tipo === 'VIRTUAL' ? [...pendingCadastroFiles] : [];
+      const descricao = document.getElementById('cad-descricao')?.value.trim();
+      const tags = parseTags(document.getElementById('cad-tags')?.value || '');
+
+      if (!codigo || !nome || !local || !descricao) {
+        showToast('Preencha todos os campos obrigatórios.', 'warn');
+        return;
+      }
+
+      if (user.access.canDirectCreate) {
+        const newItem = {
+          id: `item-${Date.now()}`,
+          tipo,
+          codigo,
+          nome,
+          local,
+          dataCadastro,
+          descricao,
+          tags,
+          linkVirtual,
+          imagemArquivo,
+          arquivosVirtuais,
+          updatedAt: Date.now()
+        };
+        state.items.unshift(newItem);
+        document.getElementById('cadastro-form').reset();
+        resetCadastroVirtualFields();
+        renderAll();
+        showToast(`Item ${codigo} cadastrado diretamente!`, 'success');
+      } else {
+        const pedido = {
+          id: `ped-${Date.now()}`,
+          kind: 'CREATE',
+          status: 'PENDENTE',
+          createdBy: user.id,
+          createdAt: Date.now(),
+          targetItemId: null,
+          data: {
+            tipo,
+            codigo,
+            nome,
+            local,
+            dataCadastro,
+            descricao,
+            tags,
+            linkVirtual,
+            imagemArquivo,
+            arquivosVirtuais
+          },
+          rejectionReason: '',
+          rejectedAt: null
+        };
+        state.pedidos.unshift(pedido);
+        notifyApprovers(
+          'Novo pedido de cadastro',
+          `${user.name} enviou solicitação de cadastro para ${codigo} (${nome}).`
+        );
+        document.getElementById('cadastro-form').reset();
+        resetCadastroVirtualFields();
+        renderAll();
+        showToast('Pedido de cadastro enviado para aprovação!', 'success');
+      }
+    }
+
+    function renderCadastroPage() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const subtitle = document.getElementById('cadastro-subtitle');
+      const badge = document.getElementById('cadastro-mode-badge');
+      const submitBtn = document.getElementById('cad-submit-btn');
+      const dateInput = document.getElementById('cad-data');
+
+      if (dateInput && !dateInput.value) {
+        dateInput.value = getTodayISO();
+      }
+      onCadastroTipoChange();
+
+      if (user.access.canDirectCreate) {
+        if (subtitle) subtitle.textContent = 'Seu perfil possui permissão para cadastrar itens diretamente no estoque.';
+        if (badge) {
+          badge.textContent = 'Cadastro Direto';
+          badge.className = 'badge badge-success';
+        }
+        if (submitBtn) submitBtn.textContent = 'Cadastrar Item';
+      } else {
+        if (subtitle) subtitle.textContent = 'Seu envio será registrado como pedido para análise e aprovação.';
+        if (badge) {
+          badge.textContent = 'Via Pedido';
+          badge.className = 'badge badge-warn';
+        }
+        if (submitBtn) submitBtn.textContent = 'Enviar Pedido';
+      }
+
+      const histEl = document.getElementById('minhas-solicitacoes-list');
+      if (!histEl) return;
+
+      const mine = state.pedidos.filter(p => p.createdBy === user.id);
+      if (mine.length === 0) {
+        histEl.innerHTML = `<div class="empty-state"><p>Nenhuma solicitação enviada por você até o momento.</p></div>`;
+        return;
+      }
+
+      histEl.innerHTML = mine
+        .map(p => {
+          const statusBadge =
+            p.status === 'ACEITO'
+              ? '<span class="badge badge-success">Aceito</span>'
+              : p.status === 'RECUSADO'
+              ? '<span class="badge badge-danger">Recusado</span>'
+              : '<span class="badge badge-warn">Pendente</span>';
+
+          const kindLabel = p.kind === 'UPDATE' ? 'Alteração' : 'Novo Cadastro';
+          const reasonHtml =
+            p.status === 'RECUSADO' && p.rejectionReason
+              ? `<div style="margin-top:6px; font-size:0.78rem; color:var(--danger-text);">Motivo: ${escapeHTML(p.rejectionReason)}</div>`
+              : '';
+
+          return `
+            <div style="border:1px solid var(--border-light); border-radius:8px; padding:12px; background:var(--bg-subtle);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <strong>${escapeHTML(p.data.codigo)} — ${escapeHTML(p.data.nome)}</strong>
+                  <span class="badge badge-blue" style="margin-left:6px;">${kindLabel}</span>
+                </div>
+                ${statusBadge}
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                Local: ${escapeHTML(p.data.local)} • ${formatDateTime(p.createdAt)}
+              </div>
+              ${reasonHtml}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // PÁGINA EDITAR (ITENS ATIVOS + TAGS RÁPIDAS)
+    // =========================================================================
+    function renderEditarPage() {
+      const user = getCurrentUser();
+      if (!user || !user.access.editar) return;
+
+      const canManageTags = user.role === 'ADMIN' || user.role === 'GERENTE';
+      const quickCard = document.getElementById('editar-quick-tags-card');
+      if (quickCard) {
+        quickCard.classList.toggle('hidden', !canManageTags);
+      }
+
+      const tagsListEl = document.getElementById('editar-quick-tags-list');
+      if (tagsListEl && canManageTags) {
+        if (!(state.quickTags || []).length) {
+          tagsListEl.innerHTML = `<span style="font-size:0.8rem; color:var(--text-muted);">Nenhuma tag rápida cadastrada.</span>`;
+        } else {
+          tagsListEl.innerHTML = state.quickTags
+            .map(
+              (tag, idx) => `
+              <span class="badge badge-blue" style="gap:6px; padding:5px 10px;">
+                #${escapeHTML(tag)}
+                <button type="button" class="btn-secondary btn-sm" style="padding:1px 6px; font-size:0.7rem;" onclick="openEditQuickTagModal(${idx})">Editar</button>
+                <button type="button" class="btn-danger btn-sm" style="padding:1px 6px; font-size:0.7rem;" onclick="deleteQuickTagFromEditPage(${idx})">✕</button>
+              </span>
+            `
+            )
+            .join('');
+        }
+      }
+
+      const filterText = normalizeText(document.getElementById('edit-page-filter')?.value || '');
+      const items = state.items.filter(item => {
+        if (!filterText) return true;
+        return normalizeText([item.codigo, item.nome, item.local, item.descricao, ...(item.tags || [])].join(' ')).includes(filterText);
+      });
+
+      const tbody = document.getElementById('editar-tbody');
+      if (!tbody) return;
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><p>Nenhum item encontrado para edição.</p></div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items
+        .map(item => {
+          const tipoBadge =
+            item.tipo === 'VIRTUAL'
+              ? '<span class="badge badge-virtual">Virtual</span>'
+              : '<span class="badge badge-fisico">Físico</span>';
+          const tagsHtml = (item.tags || []).map(t => `<span class="badge badge-blue" style="margin:1px;">#${escapeHTML(t)}</span>`).join('');
+          return `
+            <tr>
+              <td><strong>${escapeHTML(item.codigo)}</strong></td>
+              <td>${tipoBadge}</td>
+              <td><strong>${escapeHTML(item.nome)}</strong></td>
+              <td>${escapeHTML(item.local)}</td>
+              <td>${formatDatePtBr(item.dataCadastro)}</td>
+              <td style="max-width:250px;">${escapeHTML(item.descricao)}</td>
+              <td>${tagsHtml || '—'}</td>
+              <td>
+                <div class="actions-cell">
+                  <button type="button" class="btn-primary btn-sm" ${user.access.canDirectEdit ? '' : 'disabled'} onclick="openEditItemModal('${escapeHTML(item.id)}')">Editar</button>
+                  <button type="button" class="btn-danger btn-sm" ${user.access.canDirectDelete ? '' : 'disabled'} onclick="deleteItemFromEditPage('${escapeHTML(item.id)}')">Excluir</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function openCreateQuickTagModal() {
+      openModal({
+        title: 'Nova Tag Rápida',
+        bodyHTML: `
+          <div>
+            <label for="new-qtag-input">Nome da tag rápida</label>
+            <input id="new-qtag-input" type="text" placeholder="Ex.: auditoria" />
+          </div>
+        `,
+        footerHTML: `
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button type="button" class="btn-primary" onclick="saveNewQuickTag()">Salvar</button>
+        `
+      });
+    }
+
+    function saveNewQuickTag() {
+      const val = document.getElementById('new-qtag-input')?.value.trim();
+      if (!val) {
+        showToast('Digite o nome da tag.', 'warn');
+        return;
+      }
+      const norm = normalizeText(val);
+      if (state.quickTags.some(t => normalizeText(t) === norm)) {
+        showToast('Essa tag rápida já existe.', 'warn');
+        return;
+      }
+      state.quickTags.push(val);
+      closeModal();
+      renderAll();
+      showToast('Tag rápida criada!', 'success');
+    }
+
+    function openEditQuickTagModal(index) {
+      const currentTag = state.quickTags[index];
+      if (currentTag === undefined) return;
+      openModal({
+        title: 'Editar Tag Rápida',
+        bodyHTML: `
+          <div>
+            <label for="edit-qtag-input">Novo nome da tag</label>
+            <input id="edit-qtag-input" type="text" value="${escapeHTML(currentTag)}" />
+          </div>
+        `,
+        footerHTML: `
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button type="button" class="btn-primary" onclick="saveEditedQuickTag(${index})">Salvar</button>
+        `
+      });
+    }
+
+    function saveEditedQuickTag(index) {
+      const oldTag = state.quickTags[index];
+      const newVal = document.getElementById('edit-qtag-input')?.value.trim();
+      if (!oldTag || !newVal) {
+        showToast('Informe um nome válido para a tag.', 'warn');
+        return;
+      }
+      state.quickTags[index] = newVal;
+      const oldNorm = normalizeText(oldTag);
+      state.items.forEach(item => {
+        item.tags = (item.tags || []).map(t => (normalizeText(t) === oldNorm ? newVal : t));
+      });
+      closeModal();
+      renderAll();
+      showToast('Tag rápida atualizada!', 'success');
+    }
+
+    function deleteQuickTagFromEditPage(index) {
+      const removed = state.quickTags[index];
+      if (!removed) return;
+      state.quickTags.splice(index, 1);
+      if (state.selectedQuickTag === removed) state.selectedQuickTag = '';
+      renderAll();
+      showToast(`Tag rápida "${removed}" removida.`, 'info');
+    }
+
+    function openEditItemModal(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      openModal({
+        title: `Editar Item — ${item.codigo}`,
+        bodyHTML: `
+          <div class="grid-2">
+            <div>
+              <label for="edit-item-codigo">Código</label>
+              <input id="edit-item-codigo" type="text" value="${escapeHTML(item.codigo)}" required />
+            </div>
+            <div>
+              <label for="edit-item-tipo">Tipo</label>
+              <select id="edit-item-tipo">
+                <option value="FISICO" ${item.tipo === 'FISICO' ? 'selected' : ''}>Físico</option>
+                <option value="VIRTUAL" ${item.tipo === 'VIRTUAL' ? 'selected' : ''}>Virtual</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="edit-item-nome">Nome</label>
+              <input id="edit-item-nome" type="text" value="${escapeHTML(item.nome)}" required />
+            </div>
+            <div>
+              <label for="edit-item-data">Data de Cadastro</label>
+              <input id="edit-item-data" type="date" value="${escapeHTML(item.dataCadastro || getTodayISO())}" />
+            </div>
+          </div>
+          <div>
+            <label for="edit-item-local">Local</label>
+            <input id="edit-item-local" type="text" value="${escapeHTML(item.local)}" required />
+          </div>
+          <div>
+            <label for="edit-item-link">Link Virtual (opcional)</label>
+            <input id="edit-item-link" type="url" value="${escapeHTML(item.linkVirtual || '')}" />
+          </div>
+          <div>
+            <label for="edit-item-descricao">Descrição</label>
+            <textarea id="edit-item-descricao" rows="3" required>${escapeHTML(item.descricao)}</textarea>
+          </div>
+          <div>
+            <label for="edit-item-tags">Tags</label>
+            <input id="edit-item-tags" type="text" value="${escapeHTML((item.tags || []).join(', '))}" />
+          </div>
+        `,
+        footerHTML: `
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button type="button" class="btn-primary" onclick="saveItemFromEditPage('${escapeHTML(item.id)}')">Salvar</button>
+        `
+      });
+    }
+
+    function saveItemFromEditPage(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const codigo = document.getElementById('edit-item-codigo')?.value.trim();
+      const tipo = document.getElementById('edit-item-tipo')?.value || item.tipo;
+      const nome = document.getElementById('edit-item-nome')?.value.trim();
+      const dataCadastro = document.getElementById('edit-item-data')?.value || item.dataCadastro || getTodayISO();
+      const local = document.getElementById('edit-item-local')?.value.trim();
+      const linkVirtual = document.getElementById('edit-item-link')?.value.trim() || '';
+      const descricao = document.getElementById('edit-item-descricao')?.value.trim();
+      const tags = parseTags(document.getElementById('edit-item-tags')?.value || '');
+
+      if (!codigo || !nome || !local || !descricao) {
+        showToast('Preencha todos os campos obrigatórios.', 'warn');
+        return;
+      }
+
+      item.codigo = codigo;
+      item.tipo = tipo;
+      item.nome = nome;
+      item.dataCadastro = dataCadastro;
+      item.local = local;
+      item.linkVirtual = linkVirtual;
+      item.descricao = descricao;
+      item.tags = tags;
+      item.updatedAt = Date.now();
+
+      closeModal();
+      renderAll();
+      showToast(`Item ${codigo} atualizado!`, 'success');
+    }
+
+    function deleteItemFromEditPage(itemId) {
+      const idx = state.items.findIndex(i => i.id === itemId);
+      if (idx === -1) return;
+      const removed = state.items[idx];
+      state.items.splice(idx, 1);
+      renderAll();
+      showToast(`Item ${removed.codigo} excluído.`, 'info');
+    }
+
+    // =========================================================================
+    // PEDIDOS E RECUSADOS (RETENÇÃO DE 1 ANO)
+    // =========================================================================
+    function purgeExpiredRejectedPedidos() {
+      const now = Date.now();
+      state.pedidos = state.pedidos.filter(p => {
+        if (p.status !== 'RECUSADO') return true;
+        const refTime = p.rejectedAt || p.createdAt || now;
+        return now - refTime <= ONE_YEAR_MS;
+      });
+    }
+
+    function switchPedidosSubtab(tab) {
+      state.pedidosSubtab = tab;
+      document.getElementById('subtab-pendentes')?.classList.toggle('active', tab === 'PENDENTES');
+      document.getElementById('subtab-recusados')?.classList.toggle('active', tab === 'RECUSADOS');
+      document.getElementById('pedidos-pendentes-wrap')?.classList.toggle('hidden', tab !== 'PENDENTES');
+      document.getElementById('pedidos-recusados-wrap')?.classList.toggle('hidden', tab !== 'RECUSADOS');
+      renderPedidosPage();
+    }
+
+    function startEditPedido(pedidoId) {
+      state.ui.editingPedidoId = pedidoId;
+      renderPedidosPage();
+    }
+
+    function cancelEditPedido() {
+      state.ui.editingPedidoId = null;
+      renderPedidosPage();
+    }
+
+    function savePedidoEdit(pedidoId) {
+      const pedido = state.pedidos.find(p => p.id === pedidoId);
+      if (!pedido) return;
+
+      const codigo = document.getElementById(`ped-edit-codigo-${pedidoId}`)?.value.trim();
+      const nome = document.getElementById(`ped-edit-nome-${pedidoId}`)?.value.trim();
+      const local = document.getElementById(`ped-edit-local-${pedidoId}`)?.value.trim();
+      const descricao = document.getElementById(`ped-edit-desc-${pedidoId}`)?.value.trim();
+      const tags = parseTags(document.getElementById(`ped-edit-tags-${pedidoId}`)?.value || '');
+
+      if (!codigo || !nome || !local || !descricao) {
+        showToast('Preencha todos os campos do pedido antes de salvar.', 'warn');
+        return;
+      }
+
+      pedido.data.codigo = codigo;
+      pedido.data.nome = nome;
+      pedido.data.local = local;
+      pedido.data.descricao = descricao;
+      pedido.data.tags = tags;
+
+      state.ui.editingPedidoId = null;
+      renderPedidosPage();
+      showToast('Alterações no pedido salvas!', 'success');
+    }
+
+    function acceptPedido(pedidoId) {
+      const user = getCurrentUser();
+      const pedido = state.pedidos.find(p => p.id === pedidoId);
+      if (!user || !user.access.canApprovePedidos || !pedido) return;
+
+      if (pedido.kind === 'UPDATE' && pedido.targetItemId) {
+        const target = state.items.find(i => i.id === pedido.targetItemId);
+        if (target) {
+          target.tipo = pedido.data.tipo || target.tipo;
+          target.codigo = pedido.data.codigo;
+          target.nome = pedido.data.nome;
+          target.local = pedido.data.local;
+          target.descricao = pedido.data.descricao;
+          target.tags = pedido.data.tags || [];
+          target.linkVirtual = pedido.data.linkVirtual || target.linkVirtual || '';
+          target.updatedAt = Date.now();
+        }
+      } else {
+        state.items.unshift({
+          id: `item-${Date.now()}`,
+          tipo: pedido.data.tipo || 'FISICO',
+          codigo: pedido.data.codigo,
+          nome: pedido.data.nome,
+          local: pedido.data.local,
+          dataCadastro: pedido.data.dataCadastro || getTodayISO(),
+          descricao: pedido.data.descricao,
+          tags: pedido.data.tags || [],
+          linkVirtual: pedido.data.linkVirtual || '',
+          arquivosVirtuais: pedido.data.arquivosVirtuais || [],
+          updatedAt: Date.now()
+        });
+      }
+
+      pedido.status = 'ACEITO';
+      state.ui.editingPedidoId = null;
+
+      state.notifications.unshift({
+        id: `notif-${Date.now()}`,
+        toUserId: pedido.createdBy,
+        title: 'Pedido aprovado!',
+        message: `Seu pedido para ${pedido.data.codigo} (${pedido.data.nome}) foi aceito por ${user.name}.`,
+        createdAt: Date.now(),
+        read: false
+      });
+
+      renderAll();
+      showToast('Pedido aceito e aplicado ao estoque!', 'success');
+    }
+
+    function openRejectPedidoModal(pedidoId) {
+      const pedido = state.pedidos.find(p => p.id === pedidoId);
+      if (!pedido) return;
+
+      openModal({
+        title: `Recusar Pedido — ${pedido.data.codigo}`,
+        bodyHTML: `
+          <div>
+            <label for="reject-reason-input">Motivo da recusa (opcional)</label>
+            <textarea id="reject-reason-input" rows="3" placeholder="Ex.: Código duplicado ou local incompleto..."></textarea>
+          </div>
+        `,
+        footerHTML: `
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+          <button type="button" class="btn-danger" onclick="confirmRejectPedido('${escapeHTML(pedido.id)}')">Confirmar Recusa</button>
+        `
+      });
+    }
+
+    function confirmRejectPedido(pedidoId) {
+      const user = getCurrentUser();
+      const pedido = state.pedidos.find(p => p.id === pedidoId);
+      if (!user || !user.access.canApprovePedidos || !pedido) return;
+
+      const reason = document.getElementById('reject-reason-input')?.value.trim() || 'Sem motivo informado.';
+      pedido.status = 'RECUSADO';
+      pedido.rejectionReason = reason;
+      pedido.rejectedAt = Date.now();
+      state.ui.editingPedidoId = null;
+
+      state.notifications.unshift({
+        id: `notif-${Date.now()}`,
+        toUserId: pedido.createdBy,
+        title: 'Pedido recusado',
+        message: `Seu pedido para ${pedido.data.codigo} (${pedido.data.nome}) foi recusado. Motivo: ${reason}`,
+        createdAt: Date.now(),
+        read: false
+      });
+
+      closeModal();
+      renderAll();
+      showToast('Pedido movido para Recusados (retenção de 1 ano).', 'info');
+    }
+
+    function requeueRejectedPedido(pedidoId) {
+      const pedido = state.pedidos.find(p => p.id === pedidoId);
+      if (!pedido) return;
+      pedido.status = 'PENDENTE';
+      pedido.rejectionReason = '';
+      pedido.rejectedAt = null;
+      renderAll();
+      showToast('Pedido devolvido para Pendentes!', 'success');
+    }
+
+    function renderPedidosPage() {
+      const user = getCurrentUser();
+      if (!user) return;
+      purgeExpiredRejectedPedidos();
+
+      const pendentes = state.pedidos.filter(p => p.status === 'PENDENTE');
+      const recusados = state.pedidos.filter(p => p.status === 'RECUSADO');
+
+      const cPend = document.getElementById('count-pendentes');
+      const cRec = document.getElementById('count-recusados');
+      if (cPend) cPend.textContent = String(pendentes.length);
+      if (cRec) cRec.textContent = String(recusados.length);
+
+      const pendWrap = document.getElementById('pedidos-pendentes-wrap');
+      const recWrap = document.getElementById('pedidos-recusados-wrap');
+
+      if (pendWrap) {
+        if (pendentes.length === 0) {
+          pendWrap.innerHTML = `<div class="card"><div class="empty-state"><strong>Nenhum pedido pendente</strong><p>Todas as solicitações foram analisadas.</p></div></div>`;
+        } else {
+          pendWrap.innerHTML = pendentes
+            .map(p => {
+              const requester = getUserById(p.createdBy);
+              const isEditing = state.ui.editingPedidoId === p.id;
+              const kindBadge =
+                p.kind === 'UPDATE'
+                  ? '<span class="badge badge-warn">Alteração</span>'
+                  : '<span class="badge badge-blue">Novo Cadastro</span>';
+
+              if (isEditing) {
+                return `
+                  <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                      <div><strong>Editando Pedido</strong> ${kindBadge}</div>
+                      <span style="font-size:0.78rem; color:var(--text-muted);">Solicitante: ${escapeHTML(requester ? requester.name : 'Usuário')}</span>
+                    </div>
+                    <div class="grid-2" style="gap:10px;">
+                      <div>
+                        <label>Código</label>
+                        <input id="ped-edit-codigo-${escapeHTML(p.id)}" type="text" value="${escapeHTML(p.data.codigo)}" />
+                      </div>
+                      <div>
+                        <label>Nome</label>
+                        <input id="ped-edit-nome-${escapeHTML(p.id)}" type="text" value="${escapeHTML(p.data.nome)}" />
+                      </div>
+                      <div>
+                        <label>Local</label>
+                        <input id="ped-edit-local-${escapeHTML(p.id)}" type="text" value="${escapeHTML(p.data.local)}" />
+                      </div>
+                      <div>
+                        <label>Tags</label>
+                        <input id="ped-edit-tags-${escapeHTML(p.id)}" type="text" value="${escapeHTML((p.data.tags || []).join(', '))}" />
+                      </div>
+                      <div style="grid-column: 1 / -1;">
+                        <label>Descrição</label>
+                        <textarea id="ped-edit-desc-${escapeHTML(p.id)}" rows="2">${escapeHTML(p.data.descricao)}</textarea>
+                      </div>
+                    </div>
+                    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+                      <button type="button" class="btn-secondary btn-sm" onclick="cancelEditPedido()">Cancelar</button>
+                      <button type="button" class="btn-primary btn-sm" onclick="savePedidoEdit('${escapeHTML(p.id)}')">Salvar</button>
+                    </div>
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                    <div>
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <strong>${escapeHTML(p.data.codigo)} — ${escapeHTML(p.data.nome)}</strong>
+                        ${kindBadge}
+                        <span class="badge ${p.data.tipo === 'VIRTUAL' ? 'badge-virtual' : 'badge-fisico'}">${p.data.tipo === 'VIRTUAL' ? 'Virtual' : 'Físico'}</span>
+                      </div>
+                      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+                        Solicitante: <strong>${escapeHTML(requester ? requester.name : 'Usuário')}</strong> • ${formatDateTime(p.createdAt)}
+                      </div>
+                    </div>
+                    <div class="actions-cell">
+                      <button type="button" class="btn-secondary btn-sm" ${user.access.canApprovePedidos ? '' : 'disabled'} onclick="startEditPedido('${escapeHTML(p.id)}')">Editar</button>
+                      <button type="button" class="btn-success btn-sm" ${user.access.canApprovePedidos ? '' : 'disabled'} onclick="acceptPedido('${escapeHTML(p.id)}')">Aceitar</button>
+                      <button type="button" class="btn-danger btn-sm" ${user.access.canApprovePedidos ? '' : 'disabled'} onclick="openRejectPedidoModal('${escapeHTML(p.id)}')">Recusar</button>
+                    </div>
+                  </div>
+                  <div style="margin-top:10px; font-size:0.84rem;">
+                    <div><strong>Local:</strong> ${escapeHTML(p.data.local)}</div>
+                    <div style="margin-top:4px;"><strong>Descrição:</strong> ${escapeHTML(p.data.descricao)}</div>
+                    <div style="margin-top:6px;">${(p.data.tags || []).map(t => `<span class="badge badge-blue" style="margin-right:4px;">#${escapeHTML(t)}</span>`).join('')}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      if (recWrap) {
+        if (recusados.length === 0) {
+          recWrap.innerHTML = `<div class="card"><div class="empty-state"><strong>Nenhum pedido recusado</strong><p>Pedidos recusados ficam armazenados por até 1 ano.</p></div></div>`;
+        } else {
+          recWrap.innerHTML = recusados
+            .map(p => {
+              const requester = getUserById(p.createdBy);
+              return `
+                <div class="card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                    <div>
+                      <strong>${escapeHTML(p.data.codigo)} — ${escapeHTML(p.data.nome)}</strong>
+                      <span class="badge badge-danger" style="margin-left:6px;">Recusado</span>
+                      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+                        Solicitante: ${escapeHTML(requester ? requester.name : 'Usuário')} • Recusado em ${formatDateTime(p.rejectedAt || p.createdAt)}
+                      </div>
+                    </div>
+                    <button type="button" class="btn-secondary btn-sm" ${user.access.canApprovePedidos ? '' : 'disabled'} onclick="requeueRejectedPedido('${escapeHTML(p.id)}')">Mover para Pendentes</button>
+                  </div>
+                  <div style="margin-top:8px; font-size:0.84rem;">
+                    <div><strong>Local:</strong> ${escapeHTML(p.data.local)}</div>
+                    <div style="margin-top:4px; color:var(--danger-text);"><strong>Motivo:</strong> ${escapeHTML(p.rejectionReason || 'Não informado')}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+    }
+
+    // =========================================================================
+    // NOTIFICAÇÕES
+    // =========================================================================
+    function notifyApprovers(title, message) {
+      const approvers = state.users.filter(u => u.active && u.access && u.access.canApprovePedidos);
+      approvers.forEach((appUser, idx) => {
+        state.notifications.unshift({
+          id: `notif-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+          toUserId: appUser.id,
+          title,
+          message,
+          createdAt: Date.now(),
+          read: false
+        });
+      });
+    }
+
+    function markNotificationRead(notifId) {
+      const user = getCurrentUser();
+      const notif = state.notifications.find(n => n.id === notifId);
+      if (!user || !notif) return;
+
+      if (notif.toUserId === 'ALL') {
+        if (!Array.isArray(notif.readBy)) notif.readBy = [];
+        if (!notif.readBy.includes(user.id)) notif.readBy.push(user.id);
+      } else {
+        notif.read = true;
+      }
+      renderAll();
+    }
+
+    function markAllNotificationsRead() {
+      const user = getCurrentUser();
+      if (!user) return;
+      state.notifications.forEach(n => {
+        if (!isNotificationForUser(n, user)) return;
+        if (n.toUserId === 'ALL') {
+          if (!Array.isArray(n.readBy)) n.readBy = [];
+          if (!n.readBy.includes(user.id)) n.readBy.push(user.id);
+        } else {
+          n.read = true;
+        }
+      });
+      renderAll();
+      showToast('Todas as notificações marcadas como lidas.', 'info');
+    }
+
+    function handleAdminNotificationSubmit(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role !== 'ADMIN') return;
+
+      const target = document.getElementById('notif-target')?.value || 'ALL';
+      const title = document.getElementById('notif-title')?.value.trim();
+      const message = document.getElementById('notif-message')?.value.trim();
+
+      if (!title || !message) {
+        showToast('Preencha o título e a mensagem.', 'warn');
+        return;
+      }
+
+      state.notifications.unshift({
+        id: `notif-${Date.now()}`,
+        toUserId: target,
+        title,
+        message,
+        createdAt: Date.now(),
+        read: false,
+        readBy: []
+      });
+
+      document.getElementById('admin-notif-form').reset();
+      renderAll();
+      showToast('Notificação enviada!', 'success');
+    }
+
+    function renderNotificationsPage() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const composer = document.getElementById('admin-notif-composer');
+      if (composer) composer.classList.toggle('hidden', user.role !== 'ADMIN');
+
+      const subtitle = document.getElementById('notif-subtitle');
+      if (subtitle) {
+        subtitle.textContent =
+          user.role === 'ADMIN'
+            ? 'Envie comunicados para Gerenciadores ou Todos e acompanhe suas notificações.'
+            : 'Acompanhe avisos sobre seus pedidos, recusas e comunicados.';
+      }
+
+      const listEl = document.getElementById('notifications-list');
+      if (!listEl) return;
+
+      const mine = state.notifications.filter(n => isNotificationForUser(n, user));
+      if (mine.length === 0) {
+        listEl.innerHTML = `<div class="card"><div class="empty-state"><p>Nenhuma notificação por aqui.</p></div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = mine
+        .map(n => {
+          const unread = !isNotificationReadByUser(n, user);
+          return `
+            <div class="notif-item ${unread ? 'unread' : ''}">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <strong>${escapeHTML(n.title)}</strong>
+                  ${unread ? '<span class="badge badge-blue">Nova</span>' : '<span class="badge badge-fisico">Lida</span>'}
+                </div>
+                <p style="margin-top:4px; font-size:0.85rem; color:var(--text-main);">${escapeHTML(n.message)}</p>
+                <div style="margin-top:4px; font-size:0.75rem; color:var(--text-muted);">${formatDateTime(n.createdAt)}</div>
+              </div>
+              ${unread ? `<button type="button" class="btn-secondary btn-sm" onclick="markNotificationRead('${escapeHTML(n.id)}')">Marcar lida</button>` : ''}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // ADMINISTRAÇÃO (USUÁRIOS, FUNÇÕES, RÓTULOS E LOGO)
+    // =========================================================================
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      ['USERS', 'ROLES', 'LABELS', 'LOGO', 'PASTA', 'BANCO'].forEach(t => {
+        document.getElementById(`admin-tab-${t.toLowerCase()}`)?.classList.toggle('active', t === tab);
+        document.getElementById(`admin-section-${t.toLowerCase()}`)?.classList.toggle('hidden', t !== tab);
+      });
+      renderAdminPage();
+    }
+
+    function saveAdminDbLocation() {
+      const inp = document.getElementById('admin-db-location-input');
+      if (!inp) return;
+      state.dbLocationPath = inp.value.trim();
+      updateAdminDbLocationBadge();
+      if (typeof saveLanSnapshot === 'function') {
+        try { saveLanSnapshot(); } catch (e) {}
+      }
+      showToast(state.dbLocationPath ? 'Local do banco salvo!' : 'Local do banco limpo.', 'success');
+    }
+
+    function updateAdminDbLocationBadge() {
+      const badge = document.getElementById('admin-db-location-badge');
+      const inp = document.getElementById('admin-db-location-input');
+      if (inp && document.activeElement !== inp) {
+        inp.value = state.dbLocationPath || '';
+      }
+      if (!badge) return;
+      if (state.dbLocationPath) {
+        badge.textContent = `Local: ${state.dbLocationPath}`;
+        badge.className = 'badge badge-success';
+      } else if (localFolderName) {
+        badge.textContent = `Pasta: ${localFolderName}`;
+        badge.className = 'badge badge-blue';
+      } else {
+        badge.textContent = 'Sem local definido';
+        badge.className = 'badge badge-warn';
+      }
+    }
+
+    function handleAdminDbInsertSubmit(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role !== 'ADMIN') return;
+
+      const codigo = document.getElementById('db-ins-codigo')?.value.trim();
+      const tipo = document.getElementById('db-ins-tipo')?.value || 'FISICO';
+      const nome = document.getElementById('db-ins-nome')?.value.trim();
+      const local = document.getElementById('db-ins-local')?.value.trim();
+      const imagemArquivo = document.getElementById('db-ins-img')?.value.trim() || '';
+      const descricao = document.getElementById('db-ins-desc')?.value.trim();
+      const tags = parseTags(document.getElementById('db-ins-tags')?.value || '');
+
+      if (!codigo || !nome || !local || !descricao) {
+        showToast('Preencha Código, Nome, Local e Descrição.', 'warn');
+        return;
+      }
+
+      state.items.unshift({
+        id: `item-db-${Date.now()}`,
+        tipo,
+        codigo,
+        nome,
+        local,
+        dataCadastro: getTodayISO(),
+        descricao,
+        tags,
+        linkVirtual: '',
+        imagemArquivo,
+        arquivosVirtuais: [],
+        updatedAt: Date.now()
+      });
+
+      document.getElementById('admin-db-insert-form')?.reset();
+      if (typeof saveLanSnapshot === 'function') {
+        try { saveLanSnapshot(); } catch (e) {}
+      }
+      renderAll();
+      showToast(`Registro ${codigo} inserido no banco!`, 'success');
+    }
+
+    function renderAdminDbTable() {
+      updateAdminDbLocationBadge();
+      const tbody = document.getElementById('admin-db-tbody');
+      if (!tbody) return;
+
+      const q = normalizeText(document.getElementById('admin-db-filter')?.value || '');
+      const list = (state.items || []).filter(item => {
+        if (!q) return true;
+        return normalizeText([
+          item.codigo,
+          item.tipo,
+          item.nome,
+          item.local,
+          item.imagemArquivo || '',
+          item.descricao,
+          ...(item.tags || [])
+        ].join(' ')).includes(q);
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><p>Nenhum registro no banco de dados.</p></div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => {
+        const tipoBadge = item.tipo === 'VIRTUAL'
+          ? '<span class="badge badge-virtual">Virtual</span>'
+          : '<span class="badge badge-fisico">Físico</span>';
+        const imgText = item.imagemArquivo ? escapeHTML(item.imagemArquivo) : '—';
+        const tagsHtml = (item.tags || []).map(t => `<span class="badge badge-blue" style="margin:1px;">#${escapeHTML(t)}</span>`).join('');
+        return `
+          <tr>
+            <td><strong>${escapeHTML(item.codigo)}</strong></td>
+            <td>${tipoBadge}</td>
+            <td>${escapeHTML(item.nome)}</td>
+            <td>${escapeHTML(item.local)}</td>
+            <td>${imgText}</td>
+            <td style="max-width:220px;">${escapeHTML(item.descricao)}</td>
+            <td>${tagsHtml || '—'}</td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="btn-secondary btn-sm" onclick="openEditItemModal('${escapeHTML(item.id)}')">Editar</button>
+                <button type="button" class="btn-danger btn-sm" onclick="deleteItemFromEditPage('${escapeHTML(item.id)}')">Excluir</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function handleCreateUserSubmit(event) {
+      event.preventDefault();
+      const current = getCurrentUser();
+      if (!current || current.role !== 'ADMIN') return;
+
+      const name = document.getElementById('new-u-name')?.value.trim();
+      const username = document.getElementById('new-u-username')?.value.trim();
+      const password = document.getElementById('new-u-pass')?.value || '123';
+      const role = document.getElementById('new-u-role')?.value || 'TRABALHADOR';
+
+      if (!name || !username) {
+        showToast('Preencha nome e usuário.', 'warn');
+        return;
+      }
+
+      if (state.users.some(u => normalizeText(u.username) === normalizeText(username))) {
+        showToast('Já existe um usuário com esse login.', 'warn');
+        return;
+      }
+
+      state.users.push({
+        id: `u-${Date.now()}`,
+        name,
+        username,
+        password,
+        role,
+        active: true,
+        access: { ...(DEFAULT_ACCESS_BY_ROLE[role] || DEFAULT_ACCESS_BY_ROLE.TRABALHADOR) }
+      });
+
+      document.getElementById('create-user-form').reset();
+      const passInput = document.getElementById('new-u-pass');
+      if (passInput) passInput.value = '123';
+      renderAdminPage();
+      showToast(`Usuário "${name}" criado!`, 'success');
+    }
+
+    function applyRolePresetToDraft(userId, newRole) {
+      const preset = DEFAULT_ACCESS_BY_ROLE[newRole] || DEFAULT_ACCESS_BY_ROLE.TRABALHADOR;
+      Object.keys(preset).forEach(permKey => {
+        const cb = document.getElementById(`perm-${userId}-${permKey}`);
+        if (cb) cb.checked = Boolean(preset[permKey]);
+      });
+    }
+
+    function saveUserEdit(userId) {
+      const targetUser = getUserById(userId);
+      if (!targetUser) return;
+
+      if (isProtectedAdminAccount(targetUser)) {
+        showToast('A conta do administrador não pode ser editada para evitar exclusão ou bloqueio acidental.', 'warn');
+        return;
+      }
+
+      const name = document.getElementById(`u-name-${userId}`)?.value.trim();
+      const username = document.getElementById(`u-username-${userId}`)?.value.trim();
+      const password = document.getElementById(`u-pass-${userId}`)?.value || targetUser.password;
+      const role = document.getElementById(`u-role-${userId}`)?.value || targetUser.role;
+      const active = document.getElementById(`u-active-${userId}`)?.value === 'true';
+
+      if (!name || !username) {
+        showToast('Nome e usuário são obrigatórios.', 'warn');
+        return;
+      }
+
+      targetUser.name = name;
+      targetUser.username = username;
+      targetUser.password = password;
+      targetUser.role = role;
+      targetUser.active = active;
+
+      Object.keys(DEFAULT_ACCESS_BY_ROLE.ADMIN).forEach(permKey => {
+        const cb = document.getElementById(`perm-${userId}-${permKey}`);
+        if (cb) targetUser.access[permKey] = cb.checked;
+      });
+
+      renderAll();
+      showToast(`Usuário "${targetUser.name}" atualizado!`, 'success');
+    }
+
+    function deleteUser(userId) {
+      const targetUser = getUserById(userId);
+      if (!targetUser) return;
+
+      if (isProtectedAdminAccount(targetUser)) {
+        showToast('A conta do administrador não pode ser excluída.', 'warn');
+        return;
+      }
+
+      state.users = state.users.filter(u => u.id !== userId);
+      renderAdminPage();
+      showToast(`Usuário "${targetUser.name}" removido.`, 'info');
+    }
+
+    function startEditRoles() {
+      state.ui.editingRoles = true;
+      renderAdminPage();
+    }
+
+    function cancelEditRoles() {
+      state.ui.editingRoles = false;
+      renderAdminPage();
+    }
+
+    function saveRolesEdit() {
+      ['ADMIN', 'GERENTE', 'TRABALHADOR'].forEach(r => {
+        const inp = document.getElementById(`role-name-${r}`);
+        if (inp && inp.value.trim()) {
+          state.roleNames[r] = inp.value.trim();
+        }
+      });
+      state.ui.editingRoles = false;
+      renderAll();
+      showToast('Nomes das funções salvos!', 'success');
+    }
+
+    function startEditLabels() {
+      state.ui.editingLabels = true;
+      renderAdminPage();
+    }
+
+    function cancelEditLabels() {
+      state.ui.editingLabels = false;
+      renderAdminPage();
+    }
+
+    function saveLabelsEdit() {
+      Object.keys(DEFAULT_LABELS).forEach(k => {
+        const inp = document.getElementById(`lbl-edit-${k}`);
+        if (inp) {
+          state.labels[k] = inp.value.trim() || DEFAULT_LABELS[k];
+        }
+      });
+      state.ui.editingLabels = false;
+      renderAll();
+      showToast('Rótulos salvos!', 'success');
+    }
+
+    function renderAdminPage() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'ADMIN') return;
+
+      // Aba Usuários
+      const usersListEl = document.getElementById('admin-users-list');
+      if (usersListEl) {
+        const permLabels = [
+          ['busca', 'Aba Busca'],
+          ['cadastro', 'Aba Cadastro'],
+          ['editar', 'Aba Editar'],
+          ['pedidos', 'Aba Pedidos'],
+          ['notificacoes', 'Aba Notificações'],
+          ['admin', 'Aba Administração'],
+          ['canDirectCreate', 'Cadastro Direto'],
+          ['canDirectEdit', 'Edição Direta'],
+          ['canDirectDelete', 'Exclusão Direta'],
+          ['canApprovePedidos', 'Aprovar/Recusar Pedidos'],
+          ['canExportImport', 'Exportar/Importar .CSV']
+        ];
+
+        usersListEl.innerHTML = state.users
+          .map(u => {
+            const locked = isProtectedAdminAccount(u);
+            const checkboxes = permLabels
+              .map(
+                ([key, label]) => `
+                <label style="display:flex; align-items:center; gap:6px; font-weight:500; cursor:${locked ? 'not-allowed' : 'pointer'}; margin:0;">
+                  <input id="perm-${escapeHTML(u.id)}-${escapeHTML(key)}" type="checkbox" style="width:auto;" ${u.access[key] ? 'checked' : ''} ${locked ? 'disabled' : ''} />
+                  <span>${escapeHTML(label)}</span>
+                </label>
+              `
+              )
+              .join('');
+
+            return `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                  <div>
+                    <strong>${escapeHTML(u.name)}</strong>
+                    <span class="badge badge-blue" style="margin-left:6px;">${escapeHTML(getRoleName(u.role))}</span>
+                    ${locked ? '<span class="badge badge-warn" style="margin-left:6px;">Conta Protegida</span>' : ''}
+                  </div>
+                  <div class="actions-cell">
+                    <button type="button" class="btn-primary btn-sm" ${locked ? 'disabled' : ''} onclick="saveUserEdit('${escapeHTML(u.id)}')">Salvar</button>
+                    <button type="button" class="btn-danger btn-sm" ${locked ? 'disabled' : ''} onclick="deleteUser('${escapeHTML(u.id)}')">Excluir</button>
+                  </div>
+                </div>
+
+                <div class="grid-5" style="gap:10px; margin-bottom:12px;">
+                  <div>
+                    <label>Nome</label>
+                    <input id="u-name-${escapeHTML(u.id)}" type="text" value="${escapeHTML(u.name)}" ${locked ? 'disabled' : ''} />
+                  </div>
+                  <div>
+                    <label>Usuário</label>
+                    <input id="u-username-${escapeHTML(u.id)}" type="text" value="${escapeHTML(u.username)}" ${locked ? 'disabled' : ''} />
+                  </div>
+                  <div>
+                    <label>Senha</label>
+                    <input id="u-pass-${escapeHTML(u.id)}" type="text" value="${escapeHTML(u.password)}" ${locked ? 'disabled' : ''} />
+                  </div>
+                  <div>
+                    <label>Função base</label>
+                    <select id="u-role-${escapeHTML(u.id)}" onchange="applyRolePresetToDraft('${escapeHTML(u.id)}', this.value)" ${locked ? 'disabled' : ''}>
+                      <option value="ADMIN" ${u.role === 'ADMIN' ? 'selected' : ''}>${escapeHTML(getRoleName('ADMIN'))}</option>
+                      <option value="GERENTE" ${u.role === 'GERENTE' ? 'selected' : ''}>${escapeHTML(getRoleName('GERENTE'))}</option>
+                      <option value="TRABALHADOR" ${u.role === 'TRABALHADOR' ? 'selected' : ''}>${escapeHTML(getRoleName('TRABALHADOR'))}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Status</label>
+                    <select id="u-active-${escapeHTML(u.id)}" ${locked ? 'disabled' : ''}>
+                      <option value="true" ${u.active ? 'selected' : ''}>Ativo</option>
+                      <option value="false" ${!u.active ? 'selected' : ''}>Inativo</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:8px; padding-top:10px; border-top:1px solid var(--border-light);">
+                  ${checkboxes}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // Aba Funções
+      const rolesCtrl = document.getElementById('roles-edit-controls');
+      const rolesGrid = document.getElementById('roles-editor-grid');
+      if (rolesCtrl && rolesGrid) {
+        rolesCtrl.innerHTML = state.ui.editingRoles
+          ? `<div class="actions-cell"><button type="button" class="btn-secondary btn-sm" onclick="cancelEditRoles()">Cancelar</button><button type="button" class="btn-primary btn-sm" onclick="saveRolesEdit()">Salvar</button></div>`
+          : `<button type="button" class="btn-secondary btn-sm" onclick="startEditRoles()">Editar</button>`;
+
+        rolesGrid.innerHTML = ['ADMIN', 'GERENTE', 'TRABALHADOR']
+          .map(
+            r => `
+            <div>
+              <label for="role-name-${r}">Função ${r}</label>
+              <input id="role-name-${r}" type="text" value="${escapeHTML(getRoleName(r))}" ${state.ui.editingRoles ? '' : 'disabled'} />
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Aba Rótulos
+      const labelsCtrl = document.getElementById('labels-edit-controls');
+      const labelsList = document.getElementById('labels-editor-list');
+      if (labelsCtrl && labelsList) {
+        labelsCtrl.innerHTML = state.ui.editingLabels
+          ? `<div class="actions-cell"><button type="button" class="btn-secondary btn-sm" onclick="cancelEditLabels()">Cancelar</button><button type="button" class="btn-primary btn-sm" onclick="saveLabelsEdit()">Salvar</button></div>`
+          : `<button type="button" class="btn-secondary btn-sm" onclick="startEditLabels()">Editar</button>`;
+
+        labelsList.innerHTML = Object.keys(DEFAULT_LABELS)
+          .map(
+            k => `
+            <div>
+              <label for="lbl-edit-${escapeHTML(k)}">${escapeHTML(k)}</label>
+              <input id="lbl-edit-${escapeHTML(k)}" type="text" value="${escapeHTML(getLabel(k))}" ${state.ui.editingLabels ? '' : 'disabled'} />
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Aba Logo
+      const logoNameInput = document.getElementById('admin-logo-name');
+      const logoUrlInput = document.getElementById('admin-logo-url');
+      if (logoNameInput) logoNameInput.value = getLabel('app_name');
+      if (logoUrlInput && !String(state.customLogoSrc || '').startsWith('data:')) {
+        logoUrlInput.value = state.customLogoSrc || '';
+      }
+      renderBrandLogos();
+      updateLocalFolderUI();
+      renderAdminDbTable();
+    }
+
+    // =========================================================================
+    // EXPORTAÇÃO E IMPORTAÇÃO CSV
+    // =========================================================================
+    function exportItemsCSV() {
+      const headers = ['Codigo', 'Tipo', 'Nome', 'Local', 'DataCadastro', 'Descricao', 'Tags', 'LinkVirtual', 'ImagemArquivo'];
+      const rows = state.items.map(item =>
+        [
+          item.codigo,
+          item.tipo,
+          item.nome,
+          item.local,
+          item.dataCadastro || '',
+          item.descricao,
+          (item.tags || []).join('; '),
+          item.linkVirtual || '',
+          item.imagemArquivo || ''
+        ]
+          .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`)
+          .join(';')
+      );
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `arquivos-cnctex-${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Planilha Excel (.CSV) exportada!', 'success');
+    }
+
+    // =========================================================================
+    // EXPORTAÇÃO E IMPORTAÇÃO CSV
+    // =========================================================================
+    function exportItemsCSV() {
+      const headers = ['Codigo', 'Tipo', 'Nome', 'Local', 'DataCadastro', 'Descricao', 'Tags', 'LinkVirtual'];
+      const rows = state.items.map(item =>
+        [
+          item.codigo,
+          item.tipo,
+          item.nome,
+          item.local,
+          item.dataCadastro || '',
+          item.descricao,
+          (item.tags || []).join('; '),
+          item.linkVirtual || ''
+        ]
+          .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`)
+          .join(';')
+      );
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `arquivos-cnctex-${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Planilha .CSV exportada!', 'success');
+    }
+
+    function triggerImportCSV() {
+      const inp = document.getElementById('import-file-input');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function parseCSVLine(line, delimiter) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (inQuotes) {
+          if (ch === '"' && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === delimiter) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function handleImportFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const text = String(reader.result || '').replace(/^\uFEFF/, '');
+          const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+          if (lines.length < 2) {
+            showToast('Arquivo .CSV vazio ou sem linhas de dados.', 'warn');
+            return;
+          }
+          const delimiter = lines[0].includes(';') ? ';' : ',';
+          const parsedRows = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCSVLine(lines[i], delimiter);
+            if (!cols[0] && !cols[2]) continue;
+            const tipoRaw = normalizeText(cols[1] || '');
+            const tipo = tipoRaw.includes('virt') ? 'VIRTUAL' : 'FISICO';
+            parsedRows.push({
+              id: `item-imp-${Date.now()}-${i}`,
+              tipo,
+              codigo: cols[0] || `IMP-${i}`,
+              nome: cols[2] || 'Item importado',
+              local: cols[3] || 'Não informado',
+              dataCadastro: cols[4] || getTodayISO(),
+              descricao: cols[5] || '',
+              tags: parseTags(cols[6] || ''),
+              linkVirtual: cols[7] || '',
+              imagemArquivo: cols[8] || '',
+              arquivosVirtuais: [],
+              updatedAt: Date.now()
+            });
+          }
+
+          if (!parsedRows.length) {
+            showToast('Nenhum item válido encontrado no arquivo.', 'warn');
+            return;
+          }
+
+          pendingImportRows = parsedRows;
+          openModal({
+            title: 'Confirmar Importação (.CSV)',
+            bodyHTML: `<p>Foram encontrados <strong>${parsedRows.length}</strong> itens na planilha. Como deseja importar?</p>`,
+            footerHTML: `
+              <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+              <button type="button" id="confirm-import-btn" class="btn-primary" onclick="confirmImportCSV('MERGE')">Mesclar com atuais</button>
+              <button type="button" class="btn-danger" onclick="confirmImportCSV('REPLACE')">Substituir itens atuais</button>
+            `
+          });
+        } catch (err) {
+          showToast('Erro ao ler o arquivo .CSV.', 'danger');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function confirmImportCSV(mode) {
+      if (!Array.isArray(pendingImportRows) || !pendingImportRows.length) {
+        closeModal();
+        return;
+      }
+      if (mode === 'REPLACE') {
+        state.items = [...pendingImportRows];
+      } else {
+        state.items = [...pendingImportRows, ...state.items];
+      }
+      pendingImportRows = null;
+      closeModal();
+      renderAll();
+      showToast('Itens importados com sucesso!', 'success');
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO GERAL
+    // =========================================================================
+    function renderNavigation() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const navList = document.getElementById('nav-list');
+      if (!navList) return;
+
+      const pendingCount = state.pedidos.filter(p => p.status === 'PENDENTE').length;
+      const unreadNotifs = getUnreadNotificationsCount(user);
+
+      const items = [
+        { key: 'busca', symbol: '⌕', label: getLabel('nav_busca'), badge: 0, extraClass: '' },
+        { key: 'cadastro', symbol: '✚', label: getLabel('nav_cadastro'), badge: 0, extraClass: '' },
+        { key: 'editar', symbol: '✎', label: getLabel('nav_editar'), badge: 0, extraClass: '' },
+        { key: 'pedidos', symbol: '◫', label: getLabel('nav_pedidos'), badge: pendingCount, extraClass: '' },
+        { key: 'notificacoes', symbol: '◎', label: getLabel('nav_notificacoes'), badge: unreadNotifs, extraClass: '' },
+        { key: 'admin', symbol: '⚙', label: getLabel('nav_admin'), badge: 0, extraClass: '' }
+      ];
+
+      navList.innerHTML = items
+        .filter(it => user.access[it.key])
+        .map(it => {
+          const activeClass = state.activePage === it.key ? 'active' : '';
+          const badgeHtml = it.badge > 0 ? `<span class="nav-counter">${it.badge}</span>` : '';
+          return `
+            <button type="button" class="nav-item ${activeClass}" onclick="navigateTo('${it.key}')">
+              <span class="nav-symbol ${it.extraClass}">${it.symbol}</span>
+              <span>${escapeHTML(it.label)}</span>
+              ${badgeHtml}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderTopbar() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const pageTitleMap = {
+        busca: getLabel('nav_busca'),
+        cadastro: getLabel('nav_cadastro'),
+        editar: getLabel('nav_editar'),
+        pedidos: getLabel('nav_pedidos'),
+        notificacoes: getLabel('nav_notificacoes'),
+        admin: getLabel('nav_admin')
+      };
+
+      const titleEl = document.getElementById('topbar-page-title');
+      if (titleEl) titleEl.textContent = pageTitleMap[state.activePage] || 'Busca';
+
+      const roleBadge = document.getElementById('topbar-role-badge');
+      if (roleBadge) roleBadge.textContent = getRoleName(user.role);
+
+      const userNameEl = document.getElementById('topbar-user-name');
+      if (userNameEl) userNameEl.textContent = user.name;
+
+      const userRoleEl = document.getElementById('topbar-user-role');
+      if (userRoleEl) userRoleEl.textContent = `(@${user.username})`;
+
+      const editLabelsBtn = document.getElementById('btn-top-edit-labels');
+      if (editLabelsBtn) editLabelsBtn.classList.toggle('hidden', user.role !== 'ADMIN');
+    }
+
+    function renderAll() {
+      renderBrandLogos();
+      applyLabelsToDOM();
+
+      const user = getCurrentUser();
+      if (!user) return;
+
+      renderNavigation();
+      renderTopbar();
+
+      ['busca', 'cadastro', 'editar', 'pedidos', 'notificacoes', 'admin'].forEach(p => {
+        const sec = document.getElementById(`page-${p}`);
+        if (sec) sec.classList.toggle('hidden', state.activePage !== p);
+      });
+
+      if (state.activePage === 'busca') renderBusca();
+      if (state.activePage === 'cadastro') renderCadastroPage();
+      if (state.activePage === 'editar') renderEditarPage();
+      if (state.activePage === 'pedidos') renderPedidosPage();
+      if (state.activePage === 'notificacoes') renderNotificationsPage();
+      if (state.activePage === 'admin') renderAdminPage();
+    }
+
+    // Expõe funções necessárias no escopo global para handlers inline e módulo de nuvem
+    window.state = state;
+    window.createInitialState = createInitialState;
+    window.DEFAULT_ROLE_NAMES = DEFAULT_ROLE_NAMES;
+    window.DEFAULT_LABELS = DEFAULT_LABELS;
+    window.DEFAULT_ACCESS_BY_ROLE = DEFAULT_ACCESS_BY_ROLE;
+    window.getCurrentUser = getCurrentUser;
+    window.purgeExpiredRejectedPedidos = purgeExpiredRejectedPedidos;
+    window.showToast = showToast;
+    window.renderAll = renderAll;
+    window.renderBrandLogos = renderBrandLogos;
+    window.applyLabelsToDOM = applyLabelsToDOM;
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.openLabelsModal = openLabelsModal;
+    window.saveLabelsFromModal = saveLabelsFromModal;
+    window.loginAsUser = loginAsUser;
+    window.logout = logout;
+    window.toggleSidebar = toggleSidebar;
+    window.navigateTo = navigateTo;
+    window.toggleDarkMode = toggleDarkMode;
+    window.clearSearchFilters = clearSearchFilters;
+    window.toggleQuickTagFilter = toggleQuickTagFilter;
+    window.renderBusca = renderBusca;
+    window.openItemDetailsModal = openItemDetailsModal;
+    window.openSolicitarAlteracaoModal = openSolicitarAlteracaoModal;
+    window.submitAlteracaoPedido = submitAlteracaoPedido;
+    window.onCadastroTipoChange = onCadastroTipoChange;
+    window.onCadastroFilesChange = onCadastroFilesChange;
+    window.resetCadastroVirtualFields = resetCadastroVirtualFields;
+    window.renderEditarPage = renderEditarPage;
+    window.openCreateQuickTagModal = openCreateQuickTagModal;
+    window.saveNewQuickTag = saveNewQuickTag;
+    window.openEditQuickTagModal = openEditQuickTagModal;
+    window.saveEditedQuickTag = saveEditedQuickTag;
+    window.deleteQuickTagFromEditPage = deleteQuickTagFromEditPage;
+    window.openEditItemModal = openEditItemModal;
+    window.saveItemFromEditPage = saveItemFromEditPage;
+    window.deleteItemFromEditPage = deleteItemFromEditPage;
+    window.switchPedidosSubtab = switchPedidosSubtab;
+    window.startEditPedido = startEditPedido;
+    window.cancelEditPedido = cancelEditPedido;
+    window.savePedidoEdit = savePedidoEdit;
+    window.acceptPedido = acceptPedido;
+    window.openRejectPedidoModal = openRejectPedidoModal;
+    window.confirmRejectPedido = confirmRejectPedido;
+    window.requeueRejectedPedido = requeueRejectedPedido;
+    window.markNotificationRead = markNotificationRead;
+    window.markAllNotificationsRead = markAllNotificationsRead;
+    window.handleAdminLogoNameInstant = handleAdminLogoNameInstant;
+    window.handleAdminLogoFileInstant = handleAdminLogoFileInstant;
+    window.handleAdminLogoUrlInstant = handleAdminLogoUrlInstant;
+    window.clearCustomLogoInstant = clearCustomLogoInstant;
+    window.switchAdminTab = switchAdminTab;
+    window.applyRolePresetToDraft = applyRolePresetToDraft;
+    window.saveUserEdit = saveUserEdit;
+    window.deleteUser = deleteUser;
+    window.startEditRoles = startEditRoles;
+    window.cancelEditRoles = cancelEditRoles;
+    window.saveRolesEdit = saveRolesEdit;
+    window.startEditLabels = startEditLabels;
+    window.cancelEditLabels = cancelEditLabels;
+    window.saveLabelsEdit = saveLabelsEdit;
+    window.exportItemsCSV = exportItemsCSV;
+    window.triggerImportCSV = triggerImportCSV;
+    window.handleImportFileSelected = handleImportFileSelected;
+    window.confirmImportCSV = confirmImportCSV;
+    window.promptInstallApp = promptInstallApp;
+    window.selectLocalImagesFolder = selectLocalImagesFolder;
+    window.clearLocalImagesFolder = clearLocalImagesFolder;
+    window.renderCadastroVirtualImagePreview = renderCadastroVirtualImagePreview;
+    window.saveAdminDbLocation = saveAdminDbLocation;
+    window.renderAdminDbTable = renderAdminDbTable;
+
+    const LAN_STATE_STORAGE_KEY = 'arquivofisico_cnctex_lan_state_v1';
+    const LAN_CHANNEL_NAME = 'arquivofisico_cnctex_lan_channel_v1';
+    let lanBroadcastChannel = null;
+    let isApplyingLanState = false;
+
+    function buildSerializableLanPayload() {
+      const currentState = window.state;
+      return {
+        dbLocationPath: typeof currentState.dbLocationPath === 'string' ? currentState.dbLocationPath : '',
+        quickTags: Array.isArray(currentState.quickTags) ? currentState.quickTags : [],
+        customLogoSrc: typeof currentState.customLogoSrc === 'string' ? currentState.customLogoSrc : '',
+        roleNames: { ...(currentState.roleNames || window.DEFAULT_ROLE_NAMES) },
+        labels: { ...(currentState.labels || window.DEFAULT_LABELS) },
+        users: Array.isArray(currentState.users) ? currentState.users : [],
+        items: Array.isArray(currentState.items) ? currentState.items : [],
+        pedidos: Array.isArray(currentState.pedidos) ? currentState.pedidos : [],
+        notifications: Array.isArray(currentState.notifications) ? currentState.notifications : [],
+        updatedAt: Date.now(),
+        senderId: currentState.currentUserId || 'anon'
+      };
+    }
+
+    function applyLanPayloadToState(payload) {
+      if (!payload || typeof payload !== 'object' || isApplyingLanState) return;
+      isApplyingLanState = true;
+      try {
+        const currentState = window.state;
+        const previousCurrentUserId = currentState.currentUserId;
+        const previousActivePage = currentState.activePage;
+        const previousPedidosSubtab = currentState.pedidosSubtab;
+        const previousAdminTab = currentState.adminTab;
+        const previousSelectedQuickTag = currentState.selectedQuickTag;
+
+        const base = window.createInitialState();
+
+        if (Array.isArray(payload.users) && payload.users.length > 0) {
+          currentState.users = payload.users.map(u => ({
+            ...u,
+            access: {
+              ...(window.DEFAULT_ACCESS_BY_ROLE[u.role] || window.DEFAULT_ACCESS_BY_ROLE.TRABALHADOR),
+              ...(u.access || {})
+            }
+          }));
+        } else {
+          currentState.users = base.users;
+        }
+
+        currentState.dbLocationPath = typeof payload.dbLocationPath === 'string' ? payload.dbLocationPath : base.dbLocationPath;
+        currentState.items = Array.isArray(payload.items) ? payload.items : base.items;
+        currentState.pedidos = Array.isArray(payload.pedidos) ? payload.pedidos : base.pedidos;
+        currentState.notifications = Array.isArray(payload.notifications) ? payload.notifications : base.notifications;
+        currentState.quickTags = Array.isArray(payload.quickTags) ? payload.quickTags : base.quickTags;
+        currentState.customLogoSrc = typeof payload.customLogoSrc === 'string' ? payload.customLogoSrc : '';
+        currentState.roleNames = { ...window.DEFAULT_ROLE_NAMES, ...(payload.roleNames || {}) };
+        currentState.labels = { ...window.DEFAULT_LABELS, ...(payload.labels || {}) };
+
+        if (previousCurrentUserId && currentState.users.some(u => u.id === previousCurrentUserId)) {
+          currentState.currentUserId = previousCurrentUserId;
+          const activeUser = window.getCurrentUser();
+          const pagesOrder = ['busca', 'cadastro', 'editar', 'pedidos', 'notificacoes', 'admin'];
+          currentState.activePage = activeUser.access[previousActivePage]
+            ? previousActivePage
+            : (pagesOrder.find(p => activeUser.access[p]) || 'busca');
+        }
+
+        currentState.pedidosSubtab = previousPedidosSubtab;
+        currentState.adminTab = previousAdminTab;
+        currentState.selectedQuickTag = previousSelectedQuickTag;
+
+        window.purgeExpiredRejectedPedidos();
+
+        if (currentState.currentUserId) {
+          window.renderAll();
+        } else {
+          window.renderBrandLogos();
+          window.applyLabelsToDOM();
+        }
+      } catch (err) {
+        console.warn('Erro ao aplicar atualização local/Wi-Fi:', err);
+      } finally {
+        isApplyingLanState = false;
+      }
+    }
+
+    function saveLanSnapshot() {
+      if (isApplyingLanState) return;
+      try {
+        const snapshot = buildSerializableLanPayload();
+        localStorage.setItem(LAN_STATE_STORAGE_KEY, JSON.stringify(snapshot));
+        if (lanBroadcastChannel) {
+          lanBroadcastChannel.postMessage({ type: 'STATE_UPDATE', payload: snapshot });
+        }
+      } catch (err) {
+        console.warn('Não foi possível salvar snapshot local:', err);
+      }
+    }
+
+    window.saveLanSnapshot = saveLanSnapshot;
+    window.applyLanPayloadToState = applyLanPayloadToState;
+
+    function initLanSync() {
+      if ('BroadcastChannel' in window) {
+        try {
+          lanBroadcastChannel = new BroadcastChannel(LAN_CHANNEL_NAME);
+          lanBroadcastChannel.onmessage = (event) => {
+            if (event.data && event.data.type === 'STATE_UPDATE' && event.data.payload) {
+              applyLanPayloadToState(event.data.payload);
+            }
+          };
+        } catch (err) {}
+      }
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === LAN_STATE_STORAGE_KEY && event.newValue) {
+          try {
+            const parsed = JSON.parse(event.newValue);
+            applyLanPayloadToState(parsed);
+          } catch (err) {}
+        }
+      });
+
+      try {
+        const existingRaw = localStorage.getItem(LAN_STATE_STORAGE_KEY);
+        if (existingRaw) {
+          const parsedExisting = JSON.parse(existingRaw);
+          if (parsedExisting && typeof parsedExisting === 'object') {
+            applyLanPayloadToState(parsedExisting);
+          }
+        } else {
+          saveLanSnapshot();
+        }
+      } catch (err) {
+        console.warn('Falha ao sincronizar estado inicial local:', err);
+      }
+
+      const lanMutatingFns = [
+        'saveNewQuickTag',
+        'saveEditedQuickTag',
+        'deleteQuickTagFromEditPage',
+        'saveItemFromEditPage',
+        'deleteItemFromEditPage',
+        'submitAlteracaoPedido',
+        'savePedidoEdit',
+        'acceptPedido',
+        'confirmRejectPedido',
+        'requeueRejectedPedido',
+        'markNotificationRead',
+        'markAllNotificationsRead',
+        'handleAdminLogoNameInstant',
+        'handleAdminLogoFileInstant',
+        'handleAdminLogoUrlInstant',
+        'clearCustomLogoInstant',
+        'saveUserEdit',
+        'deleteUser',
+        'saveRolesEdit',
+        'saveLabelsEdit',
+        'saveLabelsFromModal',
+        'saveAdminDbLocation',
+        'confirmImportCSV'
+      ];
+
+      lanMutatingFns.forEach((fnName) => {
+        const fn = window[fnName];
+        if (typeof fn === 'function' && !fn._lanWrapped) {
+          const wrapped = function (...args) {
+            const out = fn.apply(this, args);
+            saveLanSnapshot();
+            return out;
+          };
+          wrapped._lanWrapped = true;
+          window[fnName] = wrapped;
+        }
+      });
+
+      ['cadastro-form', 'admin-notif-form', 'create-user-form', 'admin-db-insert-form'].forEach((formId) => {
+        const formEl = document.getElementById(formId);
+        if (formEl && !formEl._lanBound) {
+          formEl.addEventListener('submit', () => {
+            setTimeout(saveLanSnapshot, 0);
+          });
+          formEl._lanBound = true;
+        }
+      });
+    }
+
+    // Inicialização local do tema, eventos de formulário e logos
+    let savedTheme = 'light';
+    try {
+      savedTheme = localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    } catch (e) {}
+    applyTheme(savedTheme);
+
+    document.getElementById('login-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      loginAsUser(document.getElementById('login-user').value, document.getElementById('login-pass').value);
+    });
+    document.getElementById('cadastro-form')?.addEventListener('submit', handleCadastroSubmit);
+    document.getElementById('admin-notif-form')?.addEventListener('submit', handleAdminNotificationSubmit);
+    document.getElementById('create-user-form')?.addEventListener('submit', handleCreateUserSubmit);
+    document.getElementById('admin-db-insert-form')?.addEventListener('submit', handleAdminDbInsertSubmit);
+    // =========================================================================
+    // SUPORTE A APLICATIVO INSTALÁVEL (PWA MANIFEST DINÂMICO + SERVICE WORKER)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function refreshInstallButtonVisibility() {
+      const btn = document.getElementById('btn-install-app');
+      if (!btn) return;
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      btn.classList.toggle('hidden', isStandalone || !deferredInstallPrompt);
+    }
+
+    async function promptInstallApp() {
+      if (!deferredInstallPrompt) {
+        return;
+      }
+      try {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+      } catch (err) {
+        console.warn('Falha ao exibir prompt de instalação:', err);
+      } finally {
+        deferredInstallPrompt = null;
+        refreshInstallButtonVisibility();
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      refreshInstallButtonVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      refreshInstallButtonVisibility();
+      showToast('Aplicativo CNCTEX instalado com sucesso!', 'success');
+    });
+
+    function registerAppServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+      try {
+        const swCode = `
+          const CACHE_NAME = 'cnctex-arquivos-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (err) {
+        console.warn('Service Worker não registrado neste ambiente:', err);
+      }
+    }
+
+    function setupInstallableAppManifest() {
+      try {
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 192;
+        iconCanvas.height = 192;
+        const ctx = iconCanvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#1d4ed8';
+          ctx.beginPath();
+          ctx.arc(96, 96, 96, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.ellipse(96, 96, 70, 26, -0.4, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(96, 96, 70, 26, 0.6, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f295a';
+          ctx.beginPath();
+          ctx.roundRect(16, 70, 160, 52, 26);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 26px Inter, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('CNCTEX', 96, 97);
+        }
+
+        const iconUrl = iconCanvas.toDataURL('image/png');
+        let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleIcon) {
+          appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          document.head.appendChild(appleIcon);
+        }
+        appleIcon.href = iconUrl;
+
+        const manifestData = {
+          name: 'CNCTEX — Arquivos',
+          short_name: 'CNCTEX',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#090d16',
+          theme_color: '#1d4ed8',
+          icons: [
+            {
+              src: iconUrl,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
+      } catch (err) {
+        console.warn('Não foi possível gerar o manifesto do aplicativo:', err);
+      }
+    }
+
+    setupInstallableAppManifest();
+    registerAppServiceWorker();
+    initLanSync();
+    refreshInstallButtonVisibility();
+    renderBrandLogos();
+    applyLabelsToDOM();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'arquivofisico-cnctex';
+
+    let db = null;
+    let auth = null;
+    let cloudUser = null;
+    let cloudDocRef = null;
+    let unsubscribeCloud = null;
+    let isApplyingRemoteState = false;
+    let saveDebounceTimer = null;
+    let cloudSyncReady = false;
+
+    function updateSyncStatusUI(text, badgeType = 'badge-blue') {
+      const el = document.getElementById('cloud-sync-status');
+      if (!el) return;
+      el.textContent = text;
+      el.className = `badge ${badgeType}`;
+    }
+
+    function serializeStateForCloud() {
+      const currentState = window.state;
+      const sanitizedItems = (currentState.items || []).map(item => ({
+        ...item,
+        arquivosVirtuais: (item.arquivosVirtuais || []).map(f => ({
+          name: f.name,
+          size: f.size || 0,
+          type: f.type || 'application/octet-stream',
+          dataUrl: f.dataUrl && f.dataUrl.length < 350000 ? f.dataUrl : ''
+        }))
+      }));
+
+      const sanitizedPedidos = (currentState.pedidos || []).map(p => ({
+        ...p,
+        data: {
+          ...(p.data || {}),
+          arquivosVirtuais: ((p.data && p.data.arquivosVirtuais) || []).map(f => ({
+            name: f.name,
+            size: f.size || 0,
+            type: f.type || 'application/octet-stream',
+            dataUrl: ''
+          }))
+        }
+      }));
+
+      const safeLogo = currentState.customLogoSrc && currentState.customLogoSrc.length < 350000 ? currentState.customLogoSrc : '';
+
+      return {
+        dbLocationPath: typeof currentState.dbLocationPath === 'string' ? currentState.dbLocationPath : '',
+        quickTags: Array.isArray(currentState.quickTags) ? currentState.quickTags : [],
+        customLogoSrc: safeLogo,
+        roleNames: { ...(currentState.roleNames || window.DEFAULT_ROLE_NAMES) },
+        labels: { ...(currentState.labels || window.DEFAULT_LABELS) },
+        users: Array.isArray(currentState.users) ? currentState.users : [],
+        items: sanitizedItems,
+        pedidos: sanitizedPedidos,
+        notifications: Array.isArray(currentState.notifications) ? currentState.notifications : [],
+        updatedAt: Date.now(),
+        updatedBy: currentState.currentUserId || null
+      };
+    }
+
+    function applyRemoteCloudPayload(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      isApplyingRemoteState = true;
+      try {
+        const currentState = window.state;
+        const previousCurrentUserId = currentState.currentUserId;
+        const previousActivePage = currentState.activePage;
+        const previousPedidosSubtab = currentState.pedidosSubtab;
+        const previousAdminTab = currentState.adminTab;
+        const previousSelectedQuickTag = currentState.selectedQuickTag;
+
+        const base = window.createInitialState();
+
+        if (Array.isArray(payload.users) && payload.users.length > 0) {
+          currentState.users = payload.users.map(u => ({
+            ...u,
+            access: {
+              ...(window.DEFAULT_ACCESS_BY_ROLE[u.role] || window.DEFAULT_ACCESS_BY_ROLE.TRABALHADOR),
+              ...(u.access || {})
+            }
+          }));
+        } else {
+          currentState.users = base.users;
+        }
+
+        currentState.dbLocationPath = typeof payload.dbLocationPath === 'string' ? payload.dbLocationPath : base.dbLocationPath;
+        currentState.items = Array.isArray(payload.items) ? payload.items : base.items;
+        currentState.pedidos = Array.isArray(payload.pedidos) ? payload.pedidos : base.pedidos;
+        currentState.notifications = Array.isArray(payload.notifications) ? payload.notifications : base.notifications;
+        currentState.quickTags = Array.isArray(payload.quickTags) ? payload.quickTags : base.quickTags;
+        currentState.customLogoSrc = typeof payload.customLogoSrc === 'string' ? payload.customLogoSrc : '';
+        currentState.roleNames = { ...window.DEFAULT_ROLE_NAMES, ...(payload.roleNames || {}) };
+        currentState.labels = { ...window.DEFAULT_LABELS, ...(payload.labels || {}) };
+
+        if (previousCurrentUserId && currentState.users.some(u => u.id === previousCurrentUserId)) {
+          currentState.currentUserId = previousCurrentUserId;
+          const activeUser = window.getCurrentUser();
+          const pagesOrder = ['busca', 'cadastro', 'editar', 'pedidos', 'notificacoes', 'admin'];
+          if (!activeUser.access[previousActivePage]) {
+            currentState.activePage = pagesOrder.find(p => activeUser.access[p]) || 'busca';
+          } else {
+            currentState.activePage = previousActivePage;
+          }
+        }
+
+        currentState.pedidosSubtab = previousPedidosSubtab;
+        currentState.adminTab = previousAdminTab;
+        currentState.selectedQuickTag = previousSelectedQuickTag;
+
+        window.purgeExpiredRejectedPedidos();
+
+        try {
+          localStorage.setItem(LAN_STATE_STORAGE_KEY, JSON.stringify(serializeStateForCloud()));
+        } catch (e) {}
+
+        if (currentState.currentUserId) {
+          window.renderAll();
+        } else {
+          window.renderBrandLogos();
+          window.applyLabelsToDOM();
+        }
+      } catch (err) {
+        console.error('Erro ao aplicar dados sincronizados:', err);
+      } finally {
+        isApplyingRemoteState = false;
+      }
+    }
+
+    async function flushCloudSaveNow() {
+      if (!cloudSyncReady || !cloudUser || !cloudDocRef || isApplyingRemoteState) return;
+      try {
+        updateSyncStatusUI('Salvando...', 'badge-warn');
+        const serialized = serializeStateForCloud();
+        await setDoc(cloudDocRef, serialized, { merge: false });
+        try {
+          localStorage.setItem(LAN_STATE_STORAGE_KEY, JSON.stringify(serialized));
+          if (lanBroadcastChannel) {
+            lanBroadcastChannel.postMessage({ type: 'STATE_UPDATE', payload: serialized });
+          }
+        } catch (e) {}
+        updateSyncStatusUI('Sincronizado ao vivo', 'badge-success');
+      } catch (err) {
+        console.error('Erro ao salvar na nuvem:', err);
+        updateSyncStatusUI('Erro de sincronização', 'badge-danger');
+        window.showToast('Não foi possível salvar na nuvem agora. Verifique a conexão.', 'warn');
+      }
+    }
+
+    function scheduleCloudSave() {
+      if (isApplyingRemoteState) return;
+      if (typeof window.saveLanSnapshot === 'function') {
+        window.saveLanSnapshot();
+      }
+      if (!cloudSyncReady) return;
+      if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        flushCloudSaveNow();
+      }, 150);
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateSyncStatusUI('Modo local/rede ao vivo', 'badge-blue');
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        cloudUser = auth.currentUser;
+        if (!cloudUser) {
+          updateSyncStatusUI('Sem sessão de nuvem', 'badge-warn');
+          return;
+        }
+
+        cloudDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'workspace_state', 'main');
+        cloudSyncReady = true;
+        updateSyncStatusUI('Conectando...', 'badge-blue');
+
+        if (unsubscribeCloud) unsubscribeCloud();
+
+        unsubscribeCloud = onSnapshot(
+          cloudDocRef,
+          (snapshot) => {
+            if (!cloudUser) return;
+            if (snapshot.exists()) {
+              const data = snapshot.data();
+              applyRemoteCloudPayload(data);
+              updateSyncStatusUI('Sincronizado ao vivo', 'badge-success');
+            } else {
+              const localPayload = serializeStateForCloud();
+              isApplyingRemoteState = true;
+              setDoc(cloudDocRef, localPayload)
+                .then(() => {
+                  updateSyncStatusUI('Sincronizado ao vivo', 'badge-success');
+                })
+                .catch((err) => {
+                  console.error('Erro ao criar espaço compartilhado:', err);
+                  updateSyncStatusUI('Erro ao iniciar nuvem', 'badge-danger');
+                })
+                .finally(() => {
+                  isApplyingRemoteState = false;
+                });
+            }
+          },
+          (error) => {
+            console.error('Erro no listener de tempo real:', error);
+            updateSyncStatusUI('Falha ao escutar nuvem', 'badge-danger');
+          }
+        );
+      } catch (err) {
+        console.error('Erro ao inicializar sincronização em tempo real:', err);
+        updateSyncStatusUI('Nuvem indisponível', 'badge-danger');
+      }
+    }
+
+    function wrapMutationsWithCloudSync() {
+      const mutatingFunctions = [
+        'saveNewQuickTag',
+        'saveEditedQuickTag',
+        'deleteQuickTagFromEditPage',
+        'saveItemFromEditPage',
+        'deleteItemFromEditPage',
+        'submitAlteracaoPedido',
+        'savePedidoEdit',
+        'acceptPedido',
+        'confirmRejectPedido',
+        'requeueRejectedPedido',
+        'markNotificationRead',
+        'markAllNotificationsRead',
+        'handleAdminLogoNameInstant',
+        'handleAdminLogoFileInstant',
+        'handleAdminLogoUrlInstant',
+        'clearCustomLogoInstant',
+        'saveUserEdit',
+        'deleteUser',
+        'saveRolesEdit',
+        'saveLabelsEdit',
+        'saveLabelsFromModal',
+        'saveAdminDbLocation',
+        'confirmImportCSV'
+      ];
+
+      mutatingFunctions.forEach((fnName) => {
+        const originalFn = window[fnName];
+        if (typeof originalFn === 'function' && !originalFn._cloudWrapped) {
+          const wrapped = function (...args) {
+            const result = originalFn.apply(this, args);
+            scheduleCloudSave();
+            return result;
+          };
+          wrapped._cloudWrapped = true;
+          window[fnName] = wrapped;
+        }
+      });
+
+      ['cadastro-form', 'admin-notif-form', 'create-user-form', 'admin-db-insert-form'].forEach((formId) => {
+        const formEl = document.getElementById(formId);
+        if (formEl && !formEl._cloudBound) {
+          formEl.addEventListener('submit', () => {
+            setTimeout(scheduleCloudSave, 0);
+          });
+          formEl._cloudBound = true;
+        }
+      });
+
+      const origOpenModal = window.openModal;
+      if (typeof origOpenModal === 'function' && !origOpenModal._cloudWrapped) {
+        const wrappedOpenModal = function () {
+          const res = origOpenModal.apply(this, arguments);
+          setTimeout(() => {
+            const confirmBtn = document.getElementById('confirm-import-btn');
+            if (confirmBtn && !confirmBtn._cloudBound) {
+              confirmBtn.addEventListener('click', () => {
+                scheduleCloudSave();
+              });
+              confirmBtn._cloudBound = true;
+            }
+          }, 0);
+          return res;
+        };
+        wrappedOpenModal._cloudWrapped = true;
+        window.openModal = wrappedOpenModal;
+      }
+    }
+
+    wrapMutationsWithCloudSync();
+    window.renderBrandLogos();
+    initCloudSync();
+  </script>
+</body>
+</html>
